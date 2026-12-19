@@ -1,0 +1,145 @@
+"""Rebuild livehook.vfp or rollback.vfp for Viper V2 Pro (00A5) from two local files.
+
+Python 3.8+, standard library only. Never runs or flashes an updater.
+"""
+import argparse
+import hashlib
+import os
+import struct
+from pathlib import Path
+
+SOURCE_SHA = "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626"
+TARGETS = {
+    "livehook": "6ce90ae2aebd6da75d3159eb6ef16c83d51325b11b5e000f6f2868e22d415af9",
+    "rollback": "cc38e2d2ffc28a0da63f233f2e9535e157d2562d59b2ea50c71e928c48585883",
+}
+
+
+def checked(path: Path, digest: str) -> bytes:
+    data = path.read_bytes()
+    got = hashlib.sha256(data).hexdigest()
+    if got != digest:
+        raise SystemExit(f"SHA-256 mismatch for {path}: expected {digest}, got {got}")
+    return data
+
+
+def delta(src: bytes, dst: bytes) -> bytearray:
+    index = {src[i:i + 16]: i for i in range(0, len(src) - 15, 8)}
+    buf = bytearray(struct.pack("<4sII", b"VFP1", len(src), len(dst)))
+    buf.extend(hashlib.sha256(src).digest() + hashlib.sha256(dst).digest())
+    pos = anchor = 0
+
+    def literal(end: int) -> None:
+        if end > anchor:
+            buf.extend(struct.pack("<cI", b"A", end - anchor))
+            buf.extend(dst[anchor:end])
+
+    while pos + 16 <= len(dst):
+        off = index.get(dst[pos:pos + 16])
+        if off is None:
+            pos += 1
+            continue
+        while pos > anchor and off and src[off - 1] == dst[pos - 1]:
+            off -= 1
+            pos -= 1
+        literal(pos)
+        limit = min(len(src) - off, len(dst) - pos)
+        n = 16
+        for step in (4096, 128, 1):
+            while n + step <= limit and src[off + n:off + n + step] == dst[pos + n:pos + n + step]:
+                n += step
+        buf.extend(struct.pack("<cII", b"C", n, off))
+        pos += n
+        anchor = pos
+    literal(len(dst))
+    return buf
+
+
+def verify_patch(src: bytes, patch: bytes, expected_dst_sha: str) -> None:
+    if len(patch) < 76 or patch[:4] != b"VFP1":
+        raise SystemExit("Generated patch has invalid header")
+    slen, dlen = struct.unpack_from("<II", patch, 4)
+    if slen != len(src):
+        raise SystemExit("Generated patch source length mismatch")
+    if patch[12:44] != hashlib.sha256(src).digest():
+        raise SystemExit("Generated patch source hash mismatch")
+    if patch[44:76] != bytes.fromhex(expected_dst_sha):
+        raise SystemExit("Generated patch target hash mismatch")
+    out = bytearray()
+    pos = 76
+    while pos < len(patch):
+        op = patch[pos:pos + 1]
+        pos += 1
+        if op == b"C":
+            n, off = struct.unpack_from("<II", patch, pos)
+            pos += 8
+            out.extend(src[off:off + n])
+        elif op == b"A":
+            n, = struct.unpack_from("<I", patch, pos)
+            pos += 4
+            out.extend(patch[pos:pos + n])
+            pos += n
+        else:
+            raise SystemExit(f"Unknown op in generated patch: {op!r}")
+    if len(out) != dlen or hashlib.sha256(out).hexdigest() != expected_dst_sha:
+        raise SystemExit("Generated patch roundtrip verification failed")
+
+
+def _same_file(a: Path, b: Path) -> bool:
+    try:
+        if a.exists() and b.exists() and os.path.samefile(a, b):
+            return True
+    except OSError:
+        pass
+    try:
+        return a.resolve(strict=False) == b.resolve(strict=False)
+    except OSError:
+        return os.path.normcase(os.path.abspath(str(a))) == os.path.normcase(os.path.abspath(str(b)))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--mode", choices=tuple(TARGETS.keys()), default="livehook",
+                    help="Target patch mode (default: livehook)")
+    ap.add_argument("--force", action="store_true", help="Overwrite existing output file")
+    ap.add_argument("source", type=Path)
+    ap.add_argument("target", type=Path)
+    ap.add_argument("output", type=Path)
+    args = ap.parse_args()
+
+    if _same_file(args.output, args.source) or _same_file(args.output, args.target):
+        raise SystemExit(f"Output path must not match source or target file: {args.output}")
+    if args.output.exists() and not args.force:
+        raise SystemExit(f"Output already exists (use --force to overwrite): {args.output}")
+
+    dst_sha = TARGETS[args.mode]
+    src = checked(args.source, SOURCE_SHA)
+    dst = checked(args.target, dst_sha)
+    patch = bytes(delta(src, dst))
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    tmp = args.output.with_name(f".{args.output.name}.{os.getpid()}.tmp")
+    created_tmp = False
+    published = False
+    try:
+        with tmp.open("xb") as f:
+            created_tmp = True
+            f.write(patch)
+            f.flush()
+            os.fsync(f.fileno())
+        recheck = tmp.read_bytes()
+        verify_patch(src, recheck, dst_sha)
+        if args.force:
+            os.replace(tmp, args.output)
+        else:
+            os.rename(tmp, args.output)
+        published = True
+    finally:
+        if created_tmp and not published and tmp.exists():
+            tmp.unlink()
+
+    print(len(recheck), hashlib.sha256(recheck).hexdigest())
+
+
+if __name__ == "__main__":
+    main()

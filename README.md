@@ -43,6 +43,31 @@
 - **离线仿真结论**：在隔离模拟中将 `hook_0b86.c`（`-Os`，230/490 B，SHA-256 `5e9388f8248aa4537b51cda9b6c3646ce50da49030ef00ec63d1be39914b3eae`）挂载至 `0x2D7D8` 并经 `0x36D30` 分流，6/6 组用例全部通过（含写/读库 7 与库 0、BUSY `0xBB`、8 组非法参数、坏 XOR 拒收与 5 条原厂 `0x0B` 逐字节回归）。
 - **回滚包校验边界**：`build_v2_rollback_offline.py` 仅在本地离线校验原包与 `Dev2` 摘要、改写 `DevFWVer2` 为 `2.99.00`、清除 Authenticode 证书表并重算 PE 校验和；**尚未做任何真机刷写、唤醒或降级实测**。
 
+---
+
+## VFP1 离线补丁拆解与合成（对标 ViperFirmwareTools / DeathAdderV3WiredFirmwareTools）
+
+> **仅适用于毒蝰 V2 Pro（`00A5` 有线载荷，基线 `v2.01.01_r1`）。** 不含 `00A6` 接收器或雷蛇原装升级器。本仓库与 Release **不分发**任何厂商 `.exe` 或已合成刷写包，仅分发自有 VFP1 差分补丁与校验/合成脚本。
+
+从[毒蝰 V2 Pro 官方固件页](https://mysupport.razer.com/app/answers/detail/a_id/6048)自备 `ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe`，并从 [v0.10-v2-offline-patches Release](https://github.com/qimosakuyu/ViperV2-DAV4-FirmwareLab/releases/tag/v0.10-v2-offline-patches) 下载 `ViperV2Pro-00A5-v2.99.00-offline-r1-patches.zip` 与 `apply_firmware_patch.py`，放同一目录执行：
+
+```powershell
+py -3 -B .\apply_firmware_patch.py ".\ViperV2Pro-00A5-v2.99.00-offline-r1-patches.zip" ".\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe" livehook .
+```
+
+如需离线合成回退候选，把 `livehook` 替换为 `rollback`。脚本只校验输入、生成并核对一个新文件，**不会启动升级器、刷机或覆盖已有文件**。如需从本地官方原包与候选包重新生成 `.vfp`，可用标准库脚本 `make_v2_patch.py`。
+
+| 内容 | 字节 | SHA-256 |
+|---|---:|---|
+| 官方输入 `ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe` | 4,411,328 | `7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626` |
+| 补丁包 `ViperV2Pro-00A5-v2.99.00-offline-r1-patches.zip` | 78,272 | `9ff73879821b0445ee3336ab6e1c7bf06a97a9fc0e846f0d7dbd4aba06a23aab` |
+| `livehook.vfp`（ZIP 内） | 77,194 | `90b8b5a06892581caca8b4a80a5a5520a88af60948eb730474b9b8b223c571ea` |
+| `rollback.vfp`（ZIP 内） | 902 | `e546aabd7d67038f33da8adfbb6fb419bd991b5ced9d7e75f0488cbe77824365` |
+| 离线合成 `ViperV2Pro_00A5_v2.99.00_Livehook_OfflineCandidate.exe` | 4,401,430 | `6ce90ae2aebd6da75d3159eb6ef16c83d51325b11b5e000f6f2868e22d415af9` |
+| 离线合成 `ViperV2Pro_Official_Stock_v2.01.01_Rollback_OfflineCandidate.exe` | 4,401,332 | `cc38e2d2ffc28a0da63f233f2e9535e157d2562d59b2ea50c71e928c48585883` |
+
+完整机器可读校验见 `release-checksums.json`。**实测状态**：已完成离线往返合成与 SHA-256 逐字节比对（`match=True`）；`physical_confirmation: false`（尚未做真机刷写、唤醒或降级实测）。
+
 
 ---
 
