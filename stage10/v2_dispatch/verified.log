@@ -1,0 +1,8 @@
+COMPILED hook_0b86.c (-Os): 230/490 B sha256=5e9388f8248aa4537b51cda9b6c3646ce50da49030ef00ec63d1be39914b3eae
+PASS Case 1: 0B:86 write 07:42=0x55 via 0x36CC4 (status=2, 0xAA, valid XOR, page=0, safe RAM logged)
+PASS Case 2: 0B:86 reads (bank 7 + bank 0 no-bank-switch) via 0x36CC4
+PASS Case 3: 0B:86 BUSY gate (status=3, 0xBB, valid XOR, 0 SPI TX)
+PASS Case 4: 8 invalid 0B:86 inputs rejected (status=5, 0 SPI TX)
+PASS Case 5: bad XOR packet rejected at 0x36CE2 (status=3, 0 SPI TX)
+PASS Case 6: 5 stock 0x0B commands byte-for-byte identical to unmodified ROM
+PASS ALL STAGE 10 V2 DISPATCH: 100% green (offline Unicorn simulation only, no real hardware)

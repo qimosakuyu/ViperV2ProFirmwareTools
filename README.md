@@ -36,6 +36,13 @@
   - `stage9/lifecycle/`：四类状态显式拆分状态机（`state_audit.py`）与未知电源态/锚点漂移隔离回归
   - `stage9/semantics/`：对标毒蝰 V3 Pro 九字段的逐项差距矩阵（`v3_gap_matrix.py` / `v3_gap_matrix.json`）
   - `stage9/l3_audit.py` & `stage9/run_all.py`：独立对抗审计与一键离线复跑入口
+- `stage10/v2_dispatch/`：毒蝰 V2 Pro（`00A5`）顶层 `0x36CC4` 分发器 `0B:86` 挂载仿真（`hook_0b86.c` 230/490 B 于 `0x2D7D8`）、6/6 离线用例日志（`verified.log`）与纯原厂回滚 SFX 离线构建校验脚本（`build_v2_rollback_offline.py`，不运行更新器、不触碰真机）
+
+## Stage 10：毒蝰 V2 Pro 顶层 0B:86 分发仿真与离线回滚包校验
+
+- **离线仿真结论**：在隔离模拟中将 `hook_0b86.c`（`-Os`，230/490 B，SHA-256 `5e9388f8248aa4537b51cda9b6c3646ce50da49030ef00ec63d1be39914b3eae`）挂载至 `0x2D7D8` 并经 `0x36D30` 分流，6/6 组用例全部通过（含写/读库 7 与库 0、BUSY `0xBB`、8 组非法参数、坏 XOR 拒收与 5 条原厂 `0x0B` 逐字节回归）。
+- **回滚包校验边界**：`build_v2_rollback_offline.py` 仅在本地离线校验原包与 `Dev2` 摘要、改写 `DevFWVer2` 为 `2.99.00`、清除 Authenticode 证书表并重算 PE 校验和；**尚未做任何真机刷写、唤醒或降级实测**。
+
 
 ---
 
