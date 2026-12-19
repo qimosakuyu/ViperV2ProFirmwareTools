@@ -1,0 +1,7 @@
+PASS Case 1: SUIT2 trust-chain audit (#top Ed25519 kid=1a4000bb00, outer/#radio unsigned SHA-256 chain)
+PASS Case 2: Stock rollback Suit2FWData round-trip exact (06b9efc9acaedda2...)
+PASS Case 3: Threshold 3200/12000 SUIT2 rebuilt & verified (radio_diff=28B, #application & #top Ed25519 untouched, sha256=65979d05ab76ce99...)
+PASS Case 4: Threshold 2000/16000 SUIT2 rebuilt & verified (sha256=c488d41745332150...)
+PASS Case 5: Negative bounds (5000/10000, inverted, OOB) & tampered SUIT2 rejected
+PASS Case 6: Stock updater EXE remained 100% unmodified
+PASS ALL STAGE 10 DAV4 DISPATCH: 100% green (offline SUIT research only, no real hardware)
