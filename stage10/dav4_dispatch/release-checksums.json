@@ -1,0 +1,32 @@
+{
+  "release": "DeathAdderV4Pro-00BE-v1.21.00-offline-r1",
+  "frame_sync_included": false,
+  "physical_confirmation": false,
+  "official": {
+    "name": "DeathAdderV4Pro_00BF00BE_FirmwareUpdater_v1.21.00_r1.exe",
+    "bytes": 6034536,
+    "sha256": "9a29659c35510d86186570f3ccfff8e6320a71414cec37c99dcd6dbeba1a8717",
+    "suit2_bytes": 537132,
+    "suit2_sha256": "06b9efc9acaedda275a968938b809d20cf9f09fdcd70940d5301dc35c6f8ea42"
+  },
+  "modes": {
+    "rollback": {
+      "patch": "rollback.dfp",
+      "patch_bytes": 85,
+      "patch_sha256": "7afc269b5883310281a73ba482f11ba854e407e8028e013481cccb1f4a9208cb",
+      "output": "dav4_00be_stock_v1.21.00_rollback.suit2.bin",
+      "output_bytes": 537132,
+      "output_sha256": "06b9efc9acaedda275a968938b809d20cf9f09fdcd70940d5301dc35c6f8ea42"
+    },
+    "threshold_3200_12000": {
+      "patch": "threshold_3200_12000.dfp",
+      "patch_bytes": 756,
+      "patch_sha256": "476033dca9adc7b907775559e8f34a194c8707ebd6e525eb58ca8191a8e965d4",
+      "output": "dav4_00be_3200_12000.suit2.bin",
+      "output_bytes": 537132,
+      "output_sha256": "65979d05ab76ce99ea9e0d335da9a5fdd3698e75410f13e1337106df536d561b",
+      "radio_bytes_changed": 28,
+      "top_ed25519_unchanged": true
+    }
+  }
+}
