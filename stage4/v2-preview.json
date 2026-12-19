@@ -1,0 +1,58 @@
+{
+  "indices": {
+    "fps": 4
+  },
+  "profile": {
+    "format": "s3-offline-1",
+    "model": "v2",
+    "pid": 165,
+    "variant": "result",
+    "image": "0a3c573a98754f95b49307d4f90faa997e2b9a3579a7a7aeb67f6de7d73f93a7",
+    "donors": {
+      "timing": 0
+    },
+    "fields": {
+      "07:42": 20,
+      "06:53": 2,
+      "06:62": 2,
+      "06:6D": 152,
+      "06:6E": 128,
+      "06:6F": 7
+    }
+  },
+  "verification": {
+    "scope": "simulator only",
+    "model": "v2",
+    "variant": "result",
+    "initial": {
+      "07:42": 20,
+      "06:53": 2,
+      "06:62": 2,
+      "06:6D": 152,
+      "06:6E": 128,
+      "06:6F": 7,
+      "0C:4D": 144
+    },
+    "applied": {
+      "07:42": 20,
+      "06:53": 2,
+      "06:62": 2,
+      "06:6D": 152,
+      "06:6E": 128,
+      "06:6F": 7,
+      "0C:4D": 144
+    },
+    "switched": {
+      "07:42": 20,
+      "06:53": 2,
+      "06:62": 2,
+      "06:6D": 152,
+      "06:6E": 128,
+      "06:6F": 7,
+      "0C:4D": 2
+    },
+    "verified_after_simulated_wake": true,
+    "active_mask": 63,
+    "transactions": 48
+  }
+}

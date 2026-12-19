@@ -1,0 +1,64 @@
+{
+  "model": "v2",
+  "scope": "offline simulation only; no hardware or updater",
+  "original_sha256": "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626",
+  "component_sha256": "640ac07964f9698f64c81281608d8c90eddff3b38c48238bf7ece73ed67c8acf",
+  "bytes": 85980,
+  "sample_sha256": "67c7de64587d0e4a3a4f99155be9ff4372e0f1897278939c6167d247ec30e1db",
+  "parts": [
+    {
+      "address": "0x2d7d8",
+      "length": 486,
+      "sha256": "8d831bd36f0560ac9f2c1d9f17b5ec094e75ad12339e805875dfece097c67da3"
+    },
+    {
+      "address": "0x2da90",
+      "length": 202,
+      "sha256": "4fdfabde012c953e63a1295b5804fa58b785ae3a55685e1681380353ebe484c9"
+    }
+  ],
+  "counts": {
+    "routes": 48,
+    "cache_hits": 24,
+    "factory_frames": 2304,
+    "replay_frames": 1344,
+    "wake_events": 12,
+    "modes": 4,
+    "max_observed_callback_stack_bytes": 96
+  },
+  "fault_checks": 32,
+  "checks": [
+    "uninitialized context",
+    "bad field",
+    "unsupported operation",
+    "no active fields",
+    "stock write suppressed",
+    "stock read sentinel",
+    "preflight blocks disabled bus",
+    "recovery ('busy', None)",
+    "recovery ('lost', (127, 7))",
+    "recovery ('lost', (66, 70))",
+    "recovery ('read_ack', (7, 66))",
+    "recovery ('silent', (7, 66))",
+    "recovery ('mismatch', (7, 66))",
+    "recovery ('ack', (7, 66))",
+    "prior target survives ACK loss 0",
+    "prior target survives ACK loss 1",
+    "prior target survives ACK loss 2",
+    "prior target survives ACK loss 3",
+    "prior target survives ACK loss 4",
+    "prior target survives ACK loss 5",
+    "prior target survives ACK loss 6",
+    "last replay fails after cache update",
+    "same-mode full retry",
+    "clear is not restore",
+    "8 bit errors rejected at offset 0",
+    "8 bit errors rejected at offset 4",
+    "8 bit errors rejected at offset 12",
+    "8 bit errors rejected at offset 16",
+    "lost wake context rejected",
+    "quarantine ('lost', (127, 0))",
+    "quarantine ('partial', None)",
+    "quarantine ('ack', (6, 83))"
+  ]
+}

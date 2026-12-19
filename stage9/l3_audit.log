@@ -1,0 +1,7 @@
+PASS L3-1: deterministic double-build codec9_rc5.dll sha256=b3d715682cedba4506982f9a9ef4e79e33966b8745822a4129af5bbfcfb0efea
+PASS L3-2: host_rc5.c SHA-256 pinned & tamper rejected
+PASS L3-3: extended transport edge cases (00E8/00EA/00E3 negatives, 0B:86 ST_SHORT_REPLY, 64-op 4-thread concurrency)
+PASS L3-4: extended 4-state edge cases (UNKNOWN power post-verify refusal, V2 07:51 & 0C:51 drift quarantine)
+PASS L3-5: full 290-config RC5+ARM sweep parity (275 std + 15 opt, 3870 modes, 19161 writes, 14039 skipped, hw=False)
+PASS L3-6: stage7 untouched + stage8 SHA256SUMS 140/140 intact
+PASS ALL L3 INDEPENDENT AUDIT: 100% green (offline simulation only, no real hardware)

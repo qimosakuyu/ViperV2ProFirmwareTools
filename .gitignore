@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.bin
+*.dll
+*.o
+*.elf
+*.thumb
+*.whl
+*.zip
+.compiler/
+.vendor/
+V2-sample/
+DAV4-sample/
+work/
+stage*/work/
+stage*/images/

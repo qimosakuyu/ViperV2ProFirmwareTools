@@ -1,0 +1,7 @@
+PASS V3 field tables, presetIndex and FPS_PRESET_COUNT=8 unchanged
+PASS 8192 paired GET/SET cases; 20 paired write controls; 3 old pins rejected
+v2 result PASS 4 profiles + subset; 48 routes; 0 special post hits
+v2 tuned PASS 4 profiles + subset; 48 routes; 0 special post hits
+dav4 result PASS 14 profiles + subset; 168 routes; 84 special post hits
+dav4 tuned PASS 14 profiles + subset; 168 routes; 84 special post hits
+PASS closed wrapper; mock I/O only

@@ -1,0 +1,5 @@
+v2 result PASS 4 full profiles + subset; 48 routes; 0 special post hits; 91 damaged packets; 64 checksum/status flips
+v2 tuned PASS 4 full profiles + subset; 48 routes; 0 special post hits; 91 damaged packets; 64 checksum/status flips
+dav4 result PASS 14 full profiles + subset; 168 routes; 84 special post hits; 91 damaged packets; 64 checksum/status flips
+dav4 tuned PASS 14 full profiles + subset; 168 routes; 84 special post hits; 91 damaged packets; 64 checksum/status flips
+PASS closed driver, C codec, ARM endpoint, simulated bus only

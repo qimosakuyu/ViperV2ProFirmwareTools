@@ -1,0 +1,9 @@
+v2 result standard PASS independent restore 1 fields
+v2 result single-0742 PASS independent restore 1 fields
+v2 result optional-table PASS independent restore 7 fields
+dav4 result standard PASS independent restore 9 fields
+v2 tuned standard PASS independent restore 1 fields
+v2 tuned single-0742 PASS independent restore 1 fields
+v2 tuned optional-table PASS independent restore 7 fields
+dav4 tuned standard PASS independent restore 9 fields
+PASS explicit scope only, negative controls, no implicit enabling

@@ -1,0 +1,4 @@
+{"model": "v2", "variant": "result", "v2_optional": true, "known_different": 52, "known_equal": 0, "incomplete": 140, "one_byte_wrong_rejected": 12, "synthetic_same_indistinguishable": 12, "physical_confirmation": false}
+{"model": "v2", "variant": "tuned", "v2_optional": true, "known_different": 52, "known_equal": 0, "incomplete": 140, "one_byte_wrong_rejected": 12, "synthetic_same_indistinguishable": 12, "physical_confirmation": false}
+{"model": "dav4", "variant": "result", "v2_optional": false, "known_different": 307, "known_equal": 0, "incomplete": 463, "one_byte_wrong_rejected": 70, "synthetic_same_indistinguishable": 70, "physical_confirmation": false}
+{"model": "dav4", "variant": "tuned", "v2_optional": false, "known_different": 307, "known_equal": 0, "incomplete": 463, "one_byte_wrong_rejected": 70, "synthetic_same_indistinguishable": 70, "physical_confirmation": false}

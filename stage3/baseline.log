@@ -1,0 +1,30 @@
+test_every_movw_immediate (test_engine.EncodingTests.test_every_movw_immediate) ... ok
+test_invalid_thresholds (test_engine.EncodingTests.test_invalid_thresholds) ... ok
+test_non_stock_rejected (test_engine.EncodingTests.test_non_stock_rejected) ... ok
+test_both_axes_and_all_previous_states (test_engine.OriginalImageTests.test_both_axes_and_all_previous_states) ... ok
+test_stock_identity (test_engine.OriginalImageTests.test_stock_identity) ... ok
+test_tamper_and_wrong_threshold (test_engine.OriginalImageTests.test_tamper_and_wrong_threshold) ... ok
+test_thresholds_and_scope (test_engine.OriginalImageTests.test_thresholds_and_scope) ... ok
+test_wrong_input_file (test_engine.OriginalImageTests.test_wrong_input_file) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.275s
+
+OK
+test_capstone_actual_machine_code (test_engine.EngineTests.test_capstone_actual_machine_code) ... ok
+test_capstone_all_cmp_immediates_and_movw_samples (test_engine.EngineTests.test_capstone_all_cmp_immediates_and_movw_samples) ... ok
+test_independent_thresholds_and_allowlist (test_engine.EngineTests.test_independent_thresholds_and_allowlist) ... ok
+test_invalid_arguments (test_engine.EngineTests.test_invalid_arguments) ... ok
+test_raw_input_and_reject_unknown (test_engine.EngineTests.test_raw_input_and_reject_unknown) ... ok
+test_stock_identity_and_default (test_engine.EngineTests.test_stock_identity_and_default) ... ok
+test_tampering (test_engine.EngineTests.test_tampering) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.251s
+
+OK
+v2 PASS 192 native routes, 4 modes, default identity, 16 negative controls
+dav4 PASS 672 native routes, 14 modes, default identity, 16 negative controls
+v2 PASS 2048 ARM runs 196608 events 7448eeed19fe669a815fb681c7112b61f7ba1a6c89c46c40976ff06a84ff072e
+dav4 PASS 7168 ARM runs 1001984 events 158fb12c7d889a2e1319eed64339a3d1defe1b183294e16160a75a22b74cd2e8
+PASS delivery SHA-256; no device access

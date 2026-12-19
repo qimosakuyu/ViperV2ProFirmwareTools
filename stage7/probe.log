@@ -1,0 +1,62 @@
+{
+  "stock": {
+    "init_writes": 189,
+    "mode_trials": 20,
+    "profile_bytes": "28019c014f05",
+    "other_route": [
+      {
+        "entry_page": 0,
+        "written_page": 0,
+        "00:7A": 1
+      },
+      {
+        "entry_page": 7,
+        "written_page": 7,
+        "00:7A": null
+      }
+    ],
+    "no_00_7A": 4,
+    "collision": 4,
+    "distinct_00_7A": 12
+  },
+  "result": {
+    "init_writes": 189,
+    "mode_trials": 20,
+    "profile_bytes": "28019c014f05",
+    "other_route": [
+      {
+        "entry_page": 0,
+        "written_page": 0,
+        "00:7A": 1
+      },
+      {
+        "entry_page": 7,
+        "written_page": 7,
+        "00:7A": null
+      }
+    ],
+    "no_00_7A": 4,
+    "collision": 4,
+    "distinct_00_7A": 12
+  },
+  "tuned": {
+    "init_writes": 189,
+    "mode_trials": 20,
+    "profile_bytes": "28019c014f05",
+    "other_route": [
+      {
+        "entry_page": 0,
+        "written_page": 0,
+        "00:7A": 1
+      },
+      {
+        "entry_page": 7,
+        "written_page": 7,
+        "00:7A": null
+      }
+    ],
+    "no_00_7A": 4,
+    "collision": 4,
+    "distinct_00_7A": 12
+  }
+}

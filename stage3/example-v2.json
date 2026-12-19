@@ -1,0 +1,20 @@
+{
+  "format": "s3-offline-1",
+  "model": "v2",
+  "pid": 165,
+  "variant": "result",
+  "image": "0a3c573a98754f95b49307d4f90faa997e2b9a3579a7a7aeb67f6de7d73f93a7",
+  "donors": {
+    "timing": 1,
+    "surface": 1
+  },
+  "fields": {
+    "07:42": 20,
+    "06:53": 3,
+    "06:62": 2,
+    "06:6D": 143,
+    "06:6E": 112,
+    "06:6F": 7,
+    "0C:4D": 144
+  }
+}

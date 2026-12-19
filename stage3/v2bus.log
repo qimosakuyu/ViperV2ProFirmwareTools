@@ -1,0 +1,190 @@
+{
+  "stock_sha256": "640ac07964f9698f64c81281608d8c90eddff3b38c48238bf7ece73ed67c8acf",
+  "stage2_sha256": "67c7de64587d0e4a3a4f99155be9ff4372e0f1897278939c6167d247ec30e1db",
+  "stock": {
+    "normal": {
+      "frames": [
+        [
+          "ff07",
+          0,
+          null
+        ],
+        [
+          "c255",
+          0,
+          null
+        ],
+        [
+          "42",
+          0,
+          null
+        ],
+        [
+          "",
+          1,
+          85
+        ],
+        [
+          "ff00",
+          0,
+          null
+        ]
+      ],
+      "irq": 5,
+      "gpio_edges": 8,
+      "polls": 20,
+      "nvic": [
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ]
+      ]
+    },
+    "busy": {
+      "read": 0,
+      "frames": 0,
+      "writes_observable": false,
+      "valid_zero_read": 0,
+      "valid_zero_frames": 2
+    },
+    "no_end": {
+      "stop": "test budget, not firmware timeout",
+      "pc": "0x39534",
+      "polls": 1000,
+      "busy": 1,
+      "sensor_model_may_already_have_write": 85
+    },
+    "end_without_dispatch": {
+      "event": 1,
+      "flag": 0,
+      "poll_limit": 1000
+    },
+    "handler_without_end": {
+      "flag": 0
+    },
+    "wrong_page": {
+      "host_observations_identical": true,
+      "stage2_style_select_proof": [
+        true,
+        false
+      ],
+      "good_page7": 85,
+      "wrong_page7": 49,
+      "wrong_page0": 85
+    },
+    "absent_ff": {
+      "host_observations_identical": true,
+      "present_page7": 255,
+      "absent_model_has_no_sensor": true
+    }
+  },
+  "stage2": {
+    "normal": {
+      "frames": [
+        [
+          "ff07",
+          0,
+          null
+        ],
+        [
+          "c255",
+          0,
+          null
+        ],
+        [
+          "42",
+          0,
+          null
+        ],
+        [
+          "",
+          1,
+          85
+        ],
+        [
+          "ff00",
+          0,
+          null
+        ]
+      ],
+      "irq": 5,
+      "gpio_edges": 8,
+      "polls": 20,
+      "nvic": [
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ],
+        [
+          "0xe000e104",
+          32768
+        ]
+      ]
+    },
+    "busy": {
+      "read": 0,
+      "frames": 0,
+      "writes_observable": false,
+      "valid_zero_read": 0,
+      "valid_zero_frames": 2
+    },
+    "no_end": {
+      "stop": "test budget, not firmware timeout",
+      "pc": "0x39534",
+      "polls": 1000,
+      "busy": 1,
+      "sensor_model_may_already_have_write": 85
+    },
+    "end_without_dispatch": {
+      "event": 1,
+      "flag": 0,
+      "poll_limit": 1000
+    },
+    "handler_without_end": {
+      "flag": 0
+    },
+    "wrong_page": {
+      "host_observations_identical": true,
+      "stage2_style_select_proof": [
+        true,
+        false
+      ],
+      "good_page7": 85,
+      "wrong_page7": 49,
+      "wrong_page0": 85
+    },
+    "absent_ff": {
+      "host_observations_identical": true,
+      "present_page7": 255,
+      "absent_model_has_no_sensor": true
+    }
+  }
+}

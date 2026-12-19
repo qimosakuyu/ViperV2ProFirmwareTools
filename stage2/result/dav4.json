@@ -1,0 +1,67 @@
+{
+  "model": "dav4",
+  "scope": "offline simulation only; no hardware or updater",
+  "original_sha256": "9a29659c35510d86186570f3ccfff8e6320a71414cec37c99dcd6dbeba1a8717",
+  "component_sha256": "bbd18ebd210dd7aeef8839c77d169c399e106441988d41aadb9f403a08b246bf",
+  "bytes": 201412,
+  "sample_sha256": "54d98dc372ed28440c6b4e53700a516f1e3469aaecce1d9e12e70ffd9c7be159",
+  "parts": [
+    {
+      "address": "0xe083158",
+      "length": 486,
+      "sha256": "4d3d5977e383f597cef3c12d17302449a57c4fa3b33013325a21ff5e0144e862"
+    },
+    {
+      "address": "0xe0835d4",
+      "length": 202,
+      "sha256": "ad62fe76e0f998415fbe29909269e263f74f28d655b22c8b1cb6d2c44f5fc825"
+    }
+  ],
+  "counts": {
+    "routes": 168,
+    "cache_hits": 84,
+    "factory_frames": 11484,
+    "replay_frames": 6048,
+    "wake_events": 42,
+    "modes": 14,
+    "max_observed_callback_stack_bytes": 96
+  },
+  "fault_checks": 35,
+  "checks": [
+    "uninitialized context",
+    "bad field",
+    "unsupported operation",
+    "no active fields",
+    "stock write suppressed",
+    "stock read sentinel",
+    "preflight blocks disabled bus",
+    "recovery ('busy', None)",
+    "recovery ('lost', (127, 7))",
+    "recovery ('lost', (66, 70))",
+    "recovery ('read_ack', (7, 66))",
+    "recovery ('silent', (7, 66))",
+    "recovery ('mismatch', (7, 66))",
+    "recovery ('ack', (7, 66))",
+    "prior target survives ACK loss 0",
+    "prior target survives ACK loss 1",
+    "prior target survives ACK loss 2",
+    "prior target survives ACK loss 3",
+    "prior target survives ACK loss 4",
+    "prior target survives ACK loss 5",
+    "prior target survives ACK loss 6",
+    "prior target survives ACK loss 7",
+    "prior target survives ACK loss 8",
+    "last replay fails after cache update",
+    "same-mode full retry",
+    "clear is not restore",
+    "8 bit errors rejected at offset 0",
+    "8 bit errors rejected at offset 4",
+    "8 bit errors rejected at offset 16",
+    "8 bit errors rejected at offset 20",
+    "lost wake context rejected",
+    "quarantine ('lost', (127, 0))",
+    "quarantine ('partial', None)",
+    "quarantine ('ack', (6, 83))",
+    "quarantine ('timeout', None)"
+  ]
+}

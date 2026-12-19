@@ -1,0 +1,5 @@
+guard 450 93b4885192d3fbe23a26a5fd518fac74ea328c2f9c98ad71fd1180f6515fa02d
+v2 result PASS 48 routes 24 cache hits; 16 ordered pairs; no-op/alias/restore/redirect/after/completion/wake drift/row drift/lost receipt
+v2 tuned PASS 48 routes 24 cache hits; 16 ordered pairs; no-op/alias/restore/redirect/after/completion/wake drift/row drift/lost receipt
+dav4 result PASS 168 routes 84 cache hits; 196 ordered pairs; no-op/alias/restore/redirect/after/completion/wake drift/row drift/lost receipt
+dav4 tuned PASS 168 routes 84 cache hits; 196 ordered pairs; no-op/alias/restore/redirect/after/completion/wake drift/row drift/lost receipt

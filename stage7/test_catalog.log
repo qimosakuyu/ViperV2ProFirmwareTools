@@ -1,0 +1,4 @@
+v2 result PASS 24 selections; 11 unique; 1 V3 named; 5 rejected
+v2 tuned PASS 24 selections; 8 unique; 1 V3 named; 5 rejected
+dav4 result PASS 3374 selections; 146 unique; 19 V3 named; 5 rejected
+dav4 tuned PASS 3374 selections; 125 unique; 15 V3 named; 5 rejected

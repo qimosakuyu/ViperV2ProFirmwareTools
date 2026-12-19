@@ -1,0 +1,68 @@
+{
+  "model": "v2",
+  "scope": "stock-mode bytes in simulator only",
+  "fields": {
+    "fps": {
+      "07:42": 255,
+      "06:53": 255,
+      "06:62": 255
+    },
+    "sync": {
+      "0D:48": 1
+    },
+    "down": {
+      "05:44": 64
+    },
+    "landing": {
+      "0C:4D": 255,
+      "18:54": 255
+    },
+    "deadzone": {
+      "06:6B": 63
+    },
+    "highDpi": {
+      "0D:4F": 131
+    }
+  },
+  "indices": [
+    {
+      "fps": 4,
+      "sync": null,
+      "down": 0,
+      "landing": null,
+      "deadzone": 1,
+      "highDpi": null
+    },
+    {
+      "fps": -1,
+      "sync": null,
+      "down": 0,
+      "landing": null,
+      "deadzone": 1,
+      "highDpi": null
+    },
+    {
+      "fps": -1,
+      "sync": null,
+      "down": 0,
+      "landing": null,
+      "deadzone": 1,
+      "highDpi": null
+    },
+    {
+      "fps": -1,
+      "sync": null,
+      "down": 0,
+      "landing": null,
+      "deadzone": 1,
+      "highDpi": null
+    }
+  ],
+  "selectable": {
+    "fps": {
+      "4": [
+        0
+      ]
+    }
+  }
+}

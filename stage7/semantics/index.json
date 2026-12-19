@@ -1,0 +1,6976 @@
+[
+  {
+    "entries": [
+      {
+        "donors": {
+          "surface": 2
+        },
+        "image_modes": [
+          2,
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          2,
+          3
+        ],
+        "stock_vector_at": [
+          2,
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0
+        },
+        "image_modes": [
+          0,
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          0,
+          1
+        ],
+        "stock_vector_at": [
+          0,
+          1
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "timing": 0
+        },
+        "image_modes": [
+          0
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": true,
+        "sources": 1,
+        "stock_modes": [
+          0
+        ],
+        "stock_vector_at": [
+          0,
+          1
+        ],
+        "v3": [
+          "fps:4"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 2,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:4"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [
+          0
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v3": [
+          "fps:4"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 1,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          0,
+          1
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 2,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "timing": 2
+        },
+        "image_modes": [
+          2,
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [
+          2,
+          3
+        ],
+        "stock_vector_at": [
+          2,
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 2,
+          "timing": 2
+        },
+        "image_modes": [
+          2,
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 4,
+        "stock_modes": [
+          2,
+          3
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 2
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": true,
+        "sources": 4,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      }
+    ],
+    "groups": {
+      "surface": {
+        "choices": {
+          "02": {
+            "donors": [
+              2,
+              3
+            ],
+            "v3": null
+          },
+          "90": {
+            "donors": [
+              0,
+              1
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "0C:4D"
+        ],
+        "missing_pages": []
+      },
+      "timing": {
+        "choices": {
+          "140202988007": {
+            "donors": [
+              0
+            ],
+            "v3": "fps:4"
+          },
+          "1403028F7007": {
+            "donors": [
+              1
+            ],
+            "v3": null
+          },
+          "2803018F7004": {
+            "donors": [
+              2,
+              3
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "07:42",
+          "06:53",
+          "06:62",
+          "06:6D",
+          "06:6E",
+          "06:6F"
+        ],
+        "missing_pages": [
+          6,
+          7
+        ]
+      }
+    },
+    "image": "0a3c573a98754f95b49307d4f90faa997e2b9a3579a7a7aeb67f6de7d73f93a7",
+    "indices": [
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 4,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      }
+    ],
+    "model": "v2",
+    "summary": {
+      "all": {
+        "all_modes_stock_vector": 3,
+        "mixed": 3,
+        "preview_only": 9,
+        "selections": 24,
+        "stock_projection": 8,
+        "tuned_only": 0,
+        "unique": 11
+      },
+      "all_groups": {
+        "all_modes_stock_vector": 3,
+        "mixed": 3,
+        "preview_only": 6,
+        "selections": 16,
+        "stock_projection": 3,
+        "tuned_only": 0,
+        "unique": 6
+      },
+      "v3_named": {
+        "all_modes_stock_vector": 0,
+        "mixed": 0,
+        "preview_only": 1,
+        "selections": 1,
+        "stock_projection": 1,
+        "tuned_only": 0,
+        "unique": 1
+      }
+    },
+    "variant": "result"
+  },
+  {
+    "entries": [
+      {
+        "donors": {
+          "surface": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          2,
+          3
+        ],
+        "stock_vector_at": [
+          2,
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0
+        },
+        "image_modes": [
+          0,
+          1,
+          2
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [
+          0,
+          1
+        ],
+        "stock_vector_at": [
+          0,
+          1
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          1
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [
+          0
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2
+        ],
+        "v3": [
+          "fps:4"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:4"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 6,
+        "stock_modes": [
+          0
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v3": [
+          "fps:4"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 2
+        },
+        "image_modes": [
+          2,
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [
+          2,
+          3
+        ],
+        "stock_vector_at": [
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": true,
+        "sources": 2,
+        "stock_modes": [
+          2,
+          3
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 2,
+          "timing": 2
+        },
+        "image_modes": [
+          2
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": true,
+        "sources": 6,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      }
+    ],
+    "groups": {
+      "surface": {
+        "choices": {
+          "02": {
+            "donors": [
+              3
+            ],
+            "v3": null
+          },
+          "90": {
+            "donors": [
+              0,
+              1,
+              2
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "0C:4D"
+        ],
+        "missing_pages": []
+      },
+      "timing": {
+        "choices": {
+          "140202988007": {
+            "donors": [
+              0,
+              1
+            ],
+            "v3": "fps:4"
+          },
+          "2803018F7004": {
+            "donors": [
+              2,
+              3
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "07:42",
+          "06:53",
+          "06:62",
+          "06:6D",
+          "06:6E",
+          "06:6F"
+        ],
+        "missing_pages": [
+          6,
+          7
+        ]
+      }
+    },
+    "image": "8d932b6a4cc3cab06ce4173096470c3e3ad6123f8bb6a0a58cc54d0d0cf48443",
+    "indices": [
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 4,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 4,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": null,
+        "sync": null
+      }
+    ],
+    "model": "v2",
+    "summary": {
+      "all": {
+        "all_modes_stock_vector": 2,
+        "mixed": 1,
+        "preview_only": 6,
+        "selections": 24,
+        "stock_projection": 6,
+        "tuned_only": 1,
+        "unique": 8
+      },
+      "all_groups": {
+        "all_modes_stock_vector": 2,
+        "mixed": 1,
+        "preview_only": 4,
+        "selections": 16,
+        "stock_projection": 2,
+        "tuned_only": 1,
+        "unique": 4
+      },
+      "v3_named": {
+        "all_modes_stock_vector": 0,
+        "mixed": 0,
+        "preview_only": 1,
+        "selections": 2,
+        "stock_projection": 1,
+        "tuned_only": 0,
+        "unique": 1
+      }
+    },
+    "variant": "tuned"
+  },
+  {
+    "entries": [
+      {
+        "donors": {
+          "mode44": 1
+        },
+        "image_modes": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 45,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 25,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3
+        },
+        "image_modes": [
+          3,
+          4
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          3,
+          4
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 3,
+          "surface": 3
+        },
+        "image_modes": [
+          3,
+          4
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [
+          3,
+          4
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6
+        },
+        "image_modes": [
+          6,
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          6,
+          7
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 6,
+          "surface": 6
+        },
+        "image_modes": [
+          6,
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [
+          6,
+          7
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 9
+        },
+        "image_modes": [
+          9,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          9,
+          10
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 9,
+          "surface": 9
+        },
+        "image_modes": [
+          9,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [
+          9,
+          10
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          12,
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 12,
+          "surface": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [
+          12,
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 11,
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 11,
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 45,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 11,
+          "surface": 11,
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 25,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 12,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 12,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 12
+        },
+        "image_modes": [
+          12
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          12
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 12,
+          "timing": 12
+        },
+        "image_modes": [
+          12
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [
+          12
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 45,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 25,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 12,
+          "timing": 12
+        },
+        "image_modes": [
+          12
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          12
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 12,
+          "surface": 12,
+          "timing": 12
+        },
+        "image_modes": [
+          12
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [
+          12
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 13
+        },
+        "image_modes": [
+          13
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 13,
+          "timing": 13
+        },
+        "image_modes": [
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 45,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 25,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 5,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 13,
+          "timing": 13
+        },
+        "image_modes": [
+          13
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 13,
+          "surface": 13,
+          "timing": 13
+        },
+        "image_modes": [
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12,
+          "timing": 13
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 10,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 1
+        },
+        "image_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 20,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 20,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 180,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 100,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 20,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          3
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 3,
+          "surface": 3,
+          "timing": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [
+          3
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 6
+        },
+        "image_modes": [
+          6
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          6
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 6,
+          "surface": 6,
+          "timing": 6
+        },
+        "image_modes": [
+          6
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [
+          6
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 9
+        },
+        "image_modes": [
+          9
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          9
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 9,
+          "surface": 9,
+          "timing": 9
+        },
+        "image_modes": [
+          9
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [
+          9
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 12,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 12,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 4
+        },
+        "image_modes": [
+          4,
+          7,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [
+          4,
+          7,
+          10
+        ],
+        "stock_vector_at": [
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 4,
+          "timing": 4
+        },
+        "image_modes": [
+          4,
+          7,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 27,
+        "stock_modes": [
+          4,
+          7,
+          10
+        ],
+        "stock_vector_at": [
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 15,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 15,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 135,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 75,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 27,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 15,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 4,
+          "timing": 4
+        },
+        "image_modes": [
+          4
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          4
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 4,
+          "surface": 4,
+          "timing": 4
+        },
+        "image_modes": [
+          4
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 54,
+        "stock_modes": [
+          4
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 30,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 7,
+          "timing": 7
+        },
+        "image_modes": [
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          7
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 7,
+          "surface": 7,
+          "timing": 7
+        },
+        "image_modes": [
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 54,
+        "stock_modes": [
+          7
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 30,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 10,
+          "timing": 10
+        },
+        "image_modes": [
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          10
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 10,
+          "surface": 10,
+          "timing": 10
+        },
+        "image_modes": [
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 54,
+        "stock_modes": [
+          10
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 30,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 12,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 12,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 54,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 30,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 20,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 20,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 180,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 100,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 20,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 12,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 12,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 12,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 40,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      }
+    ],
+    "groups": {
+      "mode44": {
+        "choices": {
+          "04": {
+            "donors": [
+              1,
+              3,
+              4,
+              6,
+              7,
+              9,
+              10,
+              12,
+              13
+            ],
+            "v3": null
+          },
+          "05": {
+            "donors": [
+              0,
+              2,
+              5,
+              8,
+              11
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "05:44"
+        ],
+        "missing_pages": []
+      },
+      "surface": {
+        "choices": {
+          "0202": {
+            "donors": [
+              0,
+              2,
+              5,
+              8,
+              11
+            ],
+            "v3": "landing:0"
+          },
+          "0F0F": {
+            "donors": [
+              1
+            ],
+            "v3": null
+          },
+          "1010": {
+            "donors": [
+              3,
+              4
+            ],
+            "v3": "landing:3"
+          },
+          "1313": {
+            "donors": [
+              6,
+              7
+            ],
+            "v3": null
+          },
+          "2727": {
+            "donors": [
+              9,
+              10
+            ],
+            "v3": null
+          },
+          "9090": {
+            "donors": [
+              12,
+              13
+            ],
+            "v3": "landing:2"
+          }
+        },
+        "keys": [
+          "0C:4D",
+          "18:54"
+        ],
+        "missing_pages": []
+      },
+      "timing": {
+        "choices": {
+          "1403028F7007": {
+            "donors": [
+              11
+            ],
+            "v3": null
+          },
+          "250101786004": {
+            "donors": [
+              12
+            ],
+            "v3": "fps:5"
+          },
+          "250101A89004": {
+            "donors": [
+              13
+            ],
+            "v3": "fps:5"
+          },
+          "280101786004": {
+            "donors": [
+              1,
+              3,
+              6,
+              9
+            ],
+            "v3": "fps:6"
+          },
+          "280101A89004": {
+            "donors": [
+              4,
+              7,
+              10
+            ],
+            "v3": "fps:6"
+          },
+          "2803018F7004": {
+            "donors": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "07:42",
+          "06:53",
+          "06:62",
+          "06:6D",
+          "06:6E",
+          "06:6F"
+        ],
+        "missing_pages": []
+      }
+    },
+    "image": "7420420a5b7c3f65cf1d4ea70dfbe5622ebb559cc3d0b7cc38d3bc15aacd4066",
+    "indices": [
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": 3,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": 3,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 5,
+        "highDpi": null,
+        "landing": 2,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 5,
+        "highDpi": null,
+        "landing": 2,
+        "sync": null
+      }
+    ],
+    "model": "dav4",
+    "summary": {
+      "all": {
+        "all_modes_stock_vector": 11,
+        "mixed": 98,
+        "preview_only": 0,
+        "selections": 3374,
+        "stock_projection": 48,
+        "tuned_only": 0,
+        "unique": 146
+      },
+      "all_groups": {
+        "all_modes_stock_vector": 11,
+        "mixed": 61,
+        "preview_only": 0,
+        "selections": 2744,
+        "stock_projection": 11,
+        "tuned_only": 0,
+        "unique": 72
+      },
+      "v3_named": {
+        "all_modes_stock_vector": 0,
+        "mixed": 8,
+        "preview_only": 0,
+        "selections": 99,
+        "stock_projection": 11,
+        "tuned_only": 0,
+        "unique": 19
+      }
+    },
+    "variant": "result"
+  },
+  {
+    "entries": [
+      {
+        "donors": {
+          "mode44": 1
+        },
+        "image_modes": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          1,
+          6,
+          9
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3
+        },
+        "image_modes": [
+          3,
+          4
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          3,
+          4
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 4,
+          "surface": 4
+        },
+        "image_modes": [
+          4
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [
+          3,
+          4
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 3,
+          "surface": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6
+        },
+        "image_modes": [
+          6,
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          6,
+          7
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 6,
+          "surface": 6
+        },
+        "image_modes": [
+          6,
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [
+          6,
+          7
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 9
+        },
+        "image_modes": [
+          9,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          9,
+          10
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 9,
+          "surface": 9
+        },
+        "image_modes": [
+          9,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [
+          9,
+          10
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 11
+        },
+        "image_modes": [
+          11,
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [
+          12,
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 12,
+          "surface": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [
+          12,
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 11,
+          "surface": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 11,
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [
+          11
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 1,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 11,
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 11,
+          "timing": 11
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 11,
+          "surface": 11,
+          "timing": 11
+        },
+        "image_modes": [
+          11
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 12,
+          "timing": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 2,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 12,
+          "timing": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 12,
+          "surface": 12,
+          "timing": 12
+        },
+        "image_modes": [
+          12,
+          13
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [
+          13
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 11,
+          "timing": 12
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:5",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 1
+        },
+        "image_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1,
+          6,
+          9
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [
+          1,
+          3,
+          6,
+          9
+        ],
+        "stock_vector_at": [
+          1,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 3,
+          "timing": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 128,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 96,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [
+          1
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [
+          1
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          3
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [
+          3
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 3,
+          "surface": 3,
+          "timing": 3
+        },
+        "image_modes": [
+          3
+        ],
+        "kind": "tuned-only",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 6
+        },
+        "image_modes": [
+          6
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          6
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 6,
+          "surface": 6,
+          "timing": 6
+        },
+        "image_modes": [
+          6
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [
+          6
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 9
+        },
+        "image_modes": [
+          9
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [
+          9
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 9,
+          "surface": 9,
+          "timing": 9
+        },
+        "image_modes": [
+          9
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [
+          9
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 11,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 11,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 96,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 11,
+          "timing": 1
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 4
+        },
+        "image_modes": [
+          4,
+          7,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [
+          4,
+          7,
+          10
+        ],
+        "stock_vector_at": [
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 4,
+          "timing": 4
+        },
+        "image_modes": [
+          4,
+          7,
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [
+          4,
+          7,
+          10
+        ],
+        "stock_vector_at": [
+          3,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 96,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 3,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 18,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 4,
+          "timing": 4
+        },
+        "image_modes": [
+          4
+        ],
+        "kind": "stock-projection",
+        "named": true,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          4
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 4,
+          "surface": 4,
+          "timing": 4
+        },
+        "image_modes": [
+          4
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [
+          4
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 7,
+          "timing": 7
+        },
+        "image_modes": [
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          7
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 7,
+          "surface": 7,
+          "timing": 7
+        },
+        "image_modes": [
+          7
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [
+          7
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 10,
+          "timing": 10
+        },
+        "image_modes": [
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 6,
+        "stock_modes": [
+          10
+        ],
+        "stock_vector_at": [
+          1,
+          4,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 10,
+          "surface": 10,
+          "timing": 10
+        },
+        "image_modes": [
+          10
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [
+          10
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 36,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 11,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": true,
+        "preview_only": false,
+        "sources": 9,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 11,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 11,
+          "timing": 4
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 54,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "fps:6",
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 16,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          2,
+          3,
+          5,
+          8,
+          11
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 128,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 0,
+          "timing": 0
+        },
+        "image_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "kind": "stock-projection",
+        "named": false,
+        "preview_only": false,
+        "sources": 96,
+        "stock_modes": [
+          0,
+          2,
+          5,
+          8
+        ],
+        "stock_vector_at": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "v3": [
+          "landing:0"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 4,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 32,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 1,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 24,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 3,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:3"
+        ]
+      },
+      {
+        "donors": {
+          "surface": 6,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 6,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 6,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 9,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 8,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 9,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 64,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 9,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 48,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": []
+      },
+      {
+        "donors": {
+          "surface": 11,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 12,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 1,
+          "surface": 11,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 96,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      },
+      {
+        "donors": {
+          "mode44": 0,
+          "surface": 11,
+          "timing": 0
+        },
+        "image_modes": [],
+        "kind": "mixed",
+        "named": false,
+        "preview_only": false,
+        "sources": 72,
+        "stock_modes": [],
+        "stock_vector_at": [],
+        "v3": [
+          "landing:2"
+        ]
+      }
+    ],
+    "groups": {
+      "mode44": {
+        "choices": {
+          "04": {
+            "donors": [
+              1,
+              4,
+              6,
+              7,
+              9,
+              10,
+              12,
+              13
+            ],
+            "v3": null
+          },
+          "05": {
+            "donors": [
+              0,
+              2,
+              3,
+              5,
+              8,
+              11
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "05:44"
+        ],
+        "missing_pages": []
+      },
+      "surface": {
+        "choices": {
+          "0202": {
+            "donors": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "v3": "landing:0"
+          },
+          "0F0F": {
+            "donors": [
+              1
+            ],
+            "v3": null
+          },
+          "1010": {
+            "donors": [
+              3,
+              4
+            ],
+            "v3": "landing:3"
+          },
+          "1313": {
+            "donors": [
+              6,
+              7
+            ],
+            "v3": null
+          },
+          "2727": {
+            "donors": [
+              9,
+              10
+            ],
+            "v3": null
+          },
+          "9090": {
+            "donors": [
+              11,
+              12,
+              13
+            ],
+            "v3": "landing:2"
+          }
+        },
+        "keys": [
+          "0C:4D",
+          "18:54"
+        ],
+        "missing_pages": []
+      },
+      "timing": {
+        "choices": {
+          "1403028F7007": {
+            "donors": [
+              11
+            ],
+            "v3": null
+          },
+          "250101A89004": {
+            "donors": [
+              12,
+              13
+            ],
+            "v3": "fps:5"
+          },
+          "280101786004": {
+            "donors": [
+              1,
+              3,
+              6,
+              9
+            ],
+            "v3": "fps:6"
+          },
+          "280101A89004": {
+            "donors": [
+              4,
+              7,
+              10
+            ],
+            "v3": "fps:6"
+          },
+          "2803018F7004": {
+            "donors": [
+              0,
+              2,
+              5,
+              8
+            ],
+            "v3": null
+          }
+        },
+        "keys": [
+          "07:42",
+          "06:53",
+          "06:62",
+          "06:6D",
+          "06:6E",
+          "06:6F"
+        ],
+        "missing_pages": []
+      }
+    },
+    "image": "fc34e33ece92aa3f43ccec0f55a68d917441692118b472a5e49418f49ed6df78",
+    "indices": [
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": 3,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": 3,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 0,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 6,
+        "highDpi": null,
+        "landing": -1,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": -1,
+        "highDpi": null,
+        "landing": 2,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 5,
+        "highDpi": null,
+        "landing": 2,
+        "sync": null
+      },
+      {
+        "deadzone": 1,
+        "down": 0,
+        "fps": 5,
+        "highDpi": null,
+        "landing": 2,
+        "sync": null
+      }
+    ],
+    "model": "dav4",
+    "summary": {
+      "all": {
+        "all_modes_stock_vector": 10,
+        "mixed": 75,
+        "preview_only": 0,
+        "selections": 3374,
+        "stock_projection": 44,
+        "tuned_only": 6,
+        "unique": 125
+      },
+      "all_groups": {
+        "all_modes_stock_vector": 10,
+        "mixed": 48,
+        "preview_only": 0,
+        "selections": 2744,
+        "stock_projection": 10,
+        "tuned_only": 2,
+        "unique": 60
+      },
+      "v3_named": {
+        "all_modes_stock_vector": 0,
+        "mixed": 6,
+        "preview_only": 0,
+        "selections": 99,
+        "stock_projection": 9,
+        "tuned_only": 0,
+        "unique": 15
+      }
+    },
+    "variant": "tuned"
+  }
+]

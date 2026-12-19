@@ -1,0 +1,218 @@
+{
+  "scope": "synthetic alias diagnostic; no sensor payload writes",
+  "default_alias_sweep": "result mode 0: 3 registers x 256 byte values",
+  "data": {
+    "result": [
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            3
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ],
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            3
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ],
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            2
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ],
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            2
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ]
+    ],
+    "tuned": [
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            3
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ],
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            3
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ],
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            2
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ],
+      [
+        {
+          "page": "06",
+          "registers": [
+            "6B",
+            "7A"
+          ],
+          "stock_bytes": [
+            32,
+            2
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        },
+        {
+          "page": "07",
+          "registers": [
+            "43"
+          ],
+          "stock_bytes": [
+            0
+          ],
+          "alias": "ambiguous",
+          "different": "conditional-only"
+        }
+      ]
+    ]
+  }
+}

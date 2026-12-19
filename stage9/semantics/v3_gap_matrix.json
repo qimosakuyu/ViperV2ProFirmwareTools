@@ -1,0 +1,170 @@
+{
+  "schema": "stage9-v3-gap-1",
+  "rc5_settings_c_sha256": "a396721c325abadcc7a7e1a94ac5c1fea8023090b06e4e8c1205151ac127b39a",
+  "stage7_index_sha256": "5037c4d5e458d204eef83fa3ae09c8a8c0fe8e1b28d239fd934de345dc6ee03c",
+  "physical_confirmation": false,
+  "v3_physical_parity": false,
+  "summary": {
+    "v3_total_fields": 9,
+    "v2_total_experimental_fields": 7,
+    "v2_v3_address_overlap": [
+      "06:53",
+      "06:62",
+      "07:42",
+      "0C:4D"
+    ],
+    "v2_v3_overlap_count": 4,
+    "v2_default_anchored_count": 2,
+    "v2_conditional_only_count": 5,
+    "v2_non_v3_extra_fields": [
+      "06:6D",
+      "06:6E",
+      "06:6F"
+    ],
+    "dav4_total_experimental_fields": 9,
+    "dav4_v3_address_overlap": [
+      "05:44",
+      "06:53",
+      "06:62",
+      "07:42",
+      "0C:4D",
+      "18:54"
+    ],
+    "dav4_v3_overlap_count": 6,
+    "dav4_default_anchored_count": 9,
+    "dav4_non_v3_extra_fields": [
+      "06:6D",
+      "06:6E",
+      "06:6F"
+    ]
+  },
+  "v3_field_rows": [
+    {
+      "addr": "07:42",
+      "v3_group": "fpsFields",
+      "v3_mask": "0xFF",
+      "v2_status": "default_anchored",
+      "v2_note": "group=timing; byte-address overlap only, hardware semantics unverified",
+      "dav4_status": "default_anchored",
+      "dav4_note": "group=timing; byte-address overlap only, hardware semantics unverified",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "06:53",
+      "v3_group": "fpsFields",
+      "v3_mask": "0xFF",
+      "v2_status": "conditional_init_only",
+      "v2_note": "group=timing; byte-address overlap only, hardware semantics unverified",
+      "dav4_status": "default_anchored",
+      "dav4_note": "group=timing; byte-address overlap only, hardware semantics unverified",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "06:62",
+      "v3_group": "fpsFields",
+      "v3_mask": "0xFF",
+      "v2_status": "conditional_init_only",
+      "v2_note": "group=timing; byte-address overlap only, hardware semantics unverified",
+      "dav4_status": "default_anchored",
+      "dav4_note": "group=timing; byte-address overlap only, hardware semantics unverified",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "0D:48",
+      "v3_group": "syncField",
+      "v3_mask": "0x01",
+      "v2_status": "absent",
+      "v2_note": "not present in V2 4-table experimental field set",
+      "dav4_status": "absent",
+      "dav4_note": "not present in DAV4 14-table experimental field set",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "05:44",
+      "v3_group": "downField",
+      "v3_mask": "0x40",
+      "v2_status": "blocked_by_factory_tail",
+      "v2_note": "V2 tail 0x390EE overwrites 05:44 back to 0x05; intentionally excluded",
+      "dav4_status": "default_anchored",
+      "dav4_note": "group=mode44; byte-address overlap only, hardware semantics unverified",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "0C:4D",
+      "v3_group": "landingFields",
+      "v3_mask": "0xFF",
+      "v2_status": "default_anchored",
+      "v2_note": "group=surface; byte-address overlap only, hardware semantics unverified",
+      "dav4_status": "default_anchored",
+      "dav4_note": "group=surface; byte-address overlap only, hardware semantics unverified",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "18:54",
+      "v3_group": "landingFields",
+      "v3_mask": "0xFF",
+      "v2_status": "absent",
+      "v2_note": "not present in V2 4-table experimental field set",
+      "dav4_status": "default_anchored",
+      "dav4_note": "group=surface; byte-address overlap only, hardware semantics unverified",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "06:6B",
+      "v3_group": "deadzoneField",
+      "v3_mask": "0x3F",
+      "v2_status": "absent",
+      "v2_note": "not present in V2 4-table experimental field set",
+      "dav4_status": "absent",
+      "dav4_note": "not present in DAV4 14-table experimental field set",
+      "physical_confirmed": false
+    },
+    {
+      "addr": "0D:4F",
+      "v3_group": "highDpiField",
+      "v3_mask": "0x83",
+      "v2_status": "absent",
+      "v2_note": "not present in V2 4-table experimental field set",
+      "dav4_status": "absent",
+      "dav4_note": "not present in DAV4 14-table experimental field set",
+      "physical_confirmed": false
+    }
+  ],
+  "stage7_dedup_coverage": {
+    "v2_result": {
+      "unique_configs": 11,
+      "v3_named_configs": 1,
+      "stock_projection": 8,
+      "tuned_only": 0,
+      "mixed": 3
+    },
+    "v2_tuned": {
+      "unique_configs": 8,
+      "v3_named_configs": 1,
+      "stock_projection": 6,
+      "tuned_only": 1,
+      "mixed": 1
+    },
+    "dav4_result": {
+      "unique_configs": 146,
+      "v3_named_configs": 19,
+      "stock_projection": 48,
+      "tuned_only": 0,
+      "mixed": 98
+    },
+    "dav4_tuned": {
+      "unique_configs": 125,
+      "v3_named_configs": 15,
+      "stock_projection": 44,
+      "tuned_only": 6,
+      "mixed": 75
+    }
+  },
+  "blocking_real_hardware_gaps": [
+    "No verified USB/HID 0B:86 firmware command dispatcher in stock V2/DAV4 firmware",
+    "No confirmed real-sensor page readback safety or aliasing proof on physical hardware",
+    "No confirmed real sleep/wake RAM retention or hardware power-gating sequence",
+    "No device-side non-volatile persistence (stage6/stage8 snapshots are PC-side only)",
+    "No updater packaging, signature compatibility, or physical brick-recovery path"
+  ]
+}

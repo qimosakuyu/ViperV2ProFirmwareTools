@@ -1,0 +1,883 @@
+{
+  "scope": "offline ARM helpers; synthetic peripheral faults; no proof() or hardware",
+  "operation_columns": [
+    "reg",
+    "write_or_null",
+    "r0",
+    "gate",
+    "end",
+    "completions"
+  ],
+  "v2": {
+    "images": {
+      "stock": "640ac07964f9698f64c81281608d8c90eddff3b38c48238bf7ece73ed67c8acf",
+      "result": "0a3c573a98754f95b49307d4f90faa997e2b9a3579a7a7aeb67f6de7d73f93a7",
+      "tuned": "8d932b6a4cc3cab06ce4173096470c3e3ad6123f8bb6a0a58cc54d0d0cf48443"
+    },
+    "fields": [
+      "07:42",
+      "06:53",
+      "06:62",
+      "06:6D",
+      "06:6E",
+      "06:6F",
+      "0C:4D"
+    ],
+    "example": {
+      "field": "07:42",
+      "normal_alias_restore_common": {
+        "operations": [
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            49,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            85,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            85,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            85,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            85,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            64,
+            null,
+            166,
+            0,
+            1,
+            2
+          ]
+        ],
+        "controller_tx_rx": [
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "31"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "c255",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "55"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "55"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "55"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "40",
+            ""
+          ],
+          [
+            "",
+            "a6"
+          ]
+        ],
+        "cpu_trace_sha256": "340f2316fcf5b1edc886c6704e23b00a8a3ae8c3c9e54b46fa2cefbc1f61937d"
+      },
+      "normal": {
+        "target": 85,
+        "default_alias": 49,
+        "final_page": 0
+      },
+      "persistent_miss": {
+        "target": 49,
+        "default_alias": 85,
+        "final_page": 0
+      },
+      "lost_restore": {
+        "target": 85,
+        "default_alias": 49,
+        "final_page": 7
+      },
+      "transient_reads": [
+        49,
+        85,
+        49,
+        49
+      ],
+      "persistent_reads": [
+        49,
+        85,
+        85,
+        85
+      ],
+      "valid_ff_and_disconnected_common": {
+        "operations": [
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            49,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            255,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            255,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            255,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            127,
+            7,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            66,
+            null,
+            255,
+            0,
+            1,
+            2
+          ],
+          [
+            127,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "controller_tx_rx": [
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "31"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "c2ff",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "ff"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "ff"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "42",
+            ""
+          ],
+          [
+            "",
+            "ff"
+          ],
+          [
+            "ff00",
+            ""
+          ]
+        ],
+        "cpu_trace_sha256": "5b0f81cacbbe8ca6260a30639fe0af748b5609d4b558ee6082ebcf02f48cbe3f"
+      },
+      "valid_ff": {
+        "target": 255,
+        "default_alias": 49,
+        "final_page": 0
+      },
+      "disconnected": {
+        "target": 49,
+        "default_alias": 49,
+        "final_page": 0
+      }
+    },
+    "sentinel": {
+      "legal": {
+        "result": 0,
+        "gate": 0,
+        "end": 1,
+        "completions": 2,
+        "pending": false,
+        "stored": 0
+      },
+      "blocked": {
+        "result": 0,
+        "gate": 1,
+        "end": 1,
+        "completions": 0,
+        "pending": false,
+        "stored": 71
+      }
+    },
+    "matched_per_case": 7
+  },
+  "dav4": {
+    "images": {
+      "stock": "bbd18ebd210dd7aeef8839c77d169c399e106441988d41aadb9f403a08b246bf",
+      "result": "7420420a5b7c3f65cf1d4ea70dfbe5622ebb559cc3d0b7cc38d3bc15aacd4066",
+      "tuned": "fc34e33ece92aa3f43ccec0f55a68d917441692118b472a5e49418f49ed6df78"
+    },
+    "fields": [
+      "07:42",
+      "06:53",
+      "06:62",
+      "06:6D",
+      "06:6E",
+      "06:6F",
+      "0C:4D",
+      "18:54",
+      "05:44"
+    ],
+    "example": {
+      "field": "07:42",
+      "normal_alias_restore_common": {
+        "operations": [
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            49,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            85,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            85,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            85,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            85,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            64,
+            null,
+            166,
+            1,
+            0,
+            1
+          ]
+        ],
+        "controller_tx_rx": [
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "4200ff",
+            "000031"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "c255",
+            ""
+          ],
+          [
+            "4200ff",
+            "000055"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "4200ff",
+            "000055"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "4200ff",
+            "000055"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "4000ff",
+            "0000a6"
+          ]
+        ],
+        "cpu_trace_sha256": "1b06ba10d5fd2c2e08525f131c3671aeec7cfeccaf1013a6ba558c25f027d725"
+      },
+      "normal": {
+        "target": 85,
+        "default_alias": 49,
+        "final_page": 0
+      },
+      "persistent_miss": {
+        "target": 49,
+        "default_alias": 85,
+        "final_page": 0
+      },
+      "lost_restore": {
+        "target": 85,
+        "default_alias": 49,
+        "final_page": 7
+      },
+      "transient_reads": [
+        49,
+        85,
+        49,
+        49
+      ],
+      "persistent_reads": [
+        49,
+        85,
+        85,
+        85
+      ],
+      "valid_ff_and_disconnected_common": {
+        "operations": [
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            49,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            255,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            255,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            255,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            7,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            66,
+            null,
+            255,
+            1,
+            0,
+            1
+          ],
+          [
+            127,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "controller_tx_rx": [
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "4200ff",
+            "000031"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "c2ff",
+            ""
+          ],
+          [
+            "4200ff",
+            "0000ff"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "4200ff",
+            "0000ff"
+          ],
+          [
+            "ff00",
+            ""
+          ],
+          [
+            "ff07",
+            ""
+          ],
+          [
+            "4200ff",
+            "0000ff"
+          ],
+          [
+            "ff00",
+            ""
+          ]
+        ],
+        "cpu_trace_sha256": "351a9df4988bbda1df2bba4658d48bb49ff5140ed36b4d28d30e5c166e92264e"
+      },
+      "valid_ff": {
+        "target": 255,
+        "default_alias": 49,
+        "final_page": 0
+      },
+      "disconnected": {
+        "target": 49,
+        "default_alias": 49,
+        "final_page": 0
+      }
+    },
+    "sentinel": {
+      "legal": {
+        "result": 255,
+        "gate": 1,
+        "end": 0,
+        "completions": 1,
+        "pending": false,
+        "stored": 255
+      },
+      "blocked": {
+        "result": 255,
+        "gate": 0,
+        "end": 0,
+        "completions": 0,
+        "pending": false,
+        "stored": 71
+      },
+      "timeout": {
+        "result": 255,
+        "gate": 1,
+        "end": 0,
+        "completions": 0,
+        "pending": true,
+        "stored": 71
+      }
+    },
+    "matched_per_case": 9
+  }
+}

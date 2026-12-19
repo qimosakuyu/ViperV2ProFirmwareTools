@@ -1,0 +1,9 @@
+PASS Group 1: 5 RC5 pins verified + tamper rejected; stage7 untouched; stage8 sums 140/140
+PASS Group 2: 91 RC5 PIDs + 4 unknown PIDs swept (58 allowed, 132 blocked status=5 zero-TX)
+PASS Group 3-5: DEV_POLL_ONLY (7 PIDs + 00F1 dockBound), 0B:86 FS opcodes (0x10/11/12), frameSyncLocksFps 4-state
+PASS Group 6a: 8192 paired GET/SET + 20 write fault controls identical to S3
+PASS Group 6b: v2 result (4 profiles, 48 routes, 0 special post hits)
+PASS Group 6b: v2 tuned (4 profiles, 48 routes, 0 special post hits)
+PASS Group 6b: dav4 result (14 profiles, 168 routes, 84 special post hits)
+PASS Group 6b: dav4 tuned (14 profiles, 168 routes, 84 special post hits)
+PASS ALL: stage9 RC5 adapter 100% green (mock I/O only, no real hardware)

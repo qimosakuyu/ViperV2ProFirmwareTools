@@ -1,0 +1,4 @@
+result v2 PASS 128 cached subsets; 152 single-bit corruptions; CRC and new-field ACK loss
+result dav4 PASS 512 cached subsets; 168 single-bit corruptions; CRC and new-field ACK loss
+tuned v2 PASS 128 cached subsets; 152 single-bit corruptions; CRC and new-field ACK loss
+tuned dav4 PASS 512 cached subsets; 168 single-bit corruptions; CRC and new-field ACK loss

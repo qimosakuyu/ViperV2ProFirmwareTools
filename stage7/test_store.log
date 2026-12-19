@@ -1,0 +1,15 @@
+test_canonical_idempotence (__main__.StoreTests.test_canonical_idempotence) ... ok
+test_corrupt_target_not_overwritten (__main__.StoreTests.test_corrupt_target_not_overwritten) ... ok
+test_cross_model_and_mutation (__main__.StoreTests.test_cross_model_and_mutation) ... ok
+test_four_concurrent_processes (__main__.StoreTests.test_four_concurrent_processes) ... ok
+test_name_and_parent (__main__.StoreTests.test_name_and_parent) ... ok
+test_partial_write_and_lost_commit_ack (__main__.StoreTests.test_partial_write_and_lost_commit_ack) ... ok
+test_process_stopped_before_commit (__main__.StoreTests.test_process_stopped_before_commit) ... ok
+test_reader_ambiguity (__main__.StoreTests.test_reader_ambiguity) ... ok
+test_reparse_parent (__main__.StoreTests.test_reparse_parent) ... ok
+test_types_and_size (__main__.StoreTests.test_types_and_size) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.180s
+
+OK

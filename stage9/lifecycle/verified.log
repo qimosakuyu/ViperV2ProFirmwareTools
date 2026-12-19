@@ -1,0 +1,4 @@
+PASS 4-State Matrix: 40 scenarios (35 unsafe cache-skip refusals + 5 verified cached hits) on RC5 DLL + 450B ARM
+PASS V2 Lifecycle: default-init 06-page withheld, clean conditional wake, lost 00:7A quarantine, unknown-power wake guard
+PASS DAV4 Lifecycle: M13->M8 unknown-power forced reload, clean retention wake, 00:40 drift quarantine
+PASS ALL: stage9 4-state offline audit 100% green (simulator only, no real hardware)

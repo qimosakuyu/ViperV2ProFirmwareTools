@@ -1,0 +1,3 @@
+v2 PASS {'routes': 48, 'cache_hits': 24, 'factory_frames': 2304, 'replay_frames': 1344, 'wake_events': 12, 'modes': 4, 'max_observed_callback_stack_bytes': 96} 32 checks 67c7de64587d0e4a3a4f99155be9ff4372e0f1897278939c6167d247ec30e1db
+dav4 PASS {'routes': 168, 'cache_hits': 84, 'factory_frames': 11484, 'replay_frames': 6048, 'wake_events': 42, 'modes': 14, 'max_observed_callback_stack_bytes': 96} 35 checks 54d98dc372ed28440c6b4e53700a516f1e3469aaecce1d9e12e70ffd9c7be159
+PASS exact output readback

@@ -1,0 +1,21 @@
+{
+  "format": "s3-offline-1",
+  "model": "dav4",
+  "pid": 190,
+  "variant": "result",
+  "image": "7420420a5b7c3f65cf1d4ea70dfbe5622ebb559cc3d0b7cc38d3bc15aacd4066",
+  "donors": {
+    "timing": 12,
+    "surface": 3
+  },
+  "fields": {
+    "07:42": 37,
+    "06:53": 1,
+    "06:62": 1,
+    "06:6D": 120,
+    "06:6E": 96,
+    "06:6F": 4,
+    "0C:4D": 16,
+    "18:54": 16
+  }
+}

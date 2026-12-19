@@ -1,0 +1,1 @@
+{"model": "v2", "variant": "tuned", "simulator": true, "cases": 8, "standard": 2, "modes": 32, "data_writes": 147, "skipped_matching": 105, "optional-table": 6}

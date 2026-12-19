@@ -1,0 +1,9 @@
+{
+  "model": "dav4",
+  "thresholds": [3200, 12000],
+  "rules": [
+    {"to": 12, "group": "timing", "from": 13},
+    {"to": 11, "group": "surface", "from": 12},
+    {"to": 3, "group": "mode44", "from": 2}
+  ]
+}
