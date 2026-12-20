@@ -8,11 +8,11 @@
 
 **仅适用于毒蝰 V2 Pro（00A5 有线 / 00A6 无线）。** 不适用于 Viper V3 Pro、DeathAdder V4 Pro 或其他型号。
 
-相关仓库：[毒蝰 V3 Pro（ViperFirmwareTools）](https://github.com/qimosakuyu/ViperFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
+相关仓库：[毒蝰 V3 Pro（ViperV3ProFirmwareTools）](https://github.com/qimosakuyu/ViperV3ProFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
 
 ## 2026-12-20 升级包与回滚包校验清单（不分发 exe）
 
-为与毒蝰 V3 Pro（`ViperFirmwareTools`）的零专有分发原则保持一致，本仓库与 Releases **不上传**任何 `.exe` 固件更新器或回滚包，仅记录本机对应产物的大小与 SHA-256 指纹，供校验与版本追踪。
+为与毒蝰 V3 Pro（`ViperV3ProFirmwareTools`）的零专有分发原则保持一致，本仓库与 Releases **不上传**任何 `.exe` 固件更新器或回滚包，仅记录本机对应产物的大小与 SHA-256 指纹，供校验与版本追踪。
 
 | 类型 | 文件名 | 版本 | 大小 (Bytes) | SHA-256 | 真机刷写/降级验证 |
 |---|---|---|---|---|---|
