@@ -1,5 +1,7 @@
 # Viper V2 Pro Firmware Tools
 
+> **下载前必看 / Before Downloading**：本仓库遵守零厂商专有分发原则，**Releases 中只放 SHA-256 校验文件，不提供现成 EXE**。请先从[雷蛇官方支持页](https://mysupport.razer.com)下载对应型号的原版升级器，再按下方命令在自己电脑上离线合成解锁包与回滚包。
+
 > **高风险实验性固件工具 · 独立非官方项目 / High-Risk Experimental Firmware Tool · Unofficial Independent Project**
 >
 > 本项目为独立社区开源研究工具，**与 Razer Inc.（雷蛇）及任何硬件厂商无任何隶属、授权或背书关系**。本仓库**不分发**任何厂商专有固件、官方更新器可执行文件或已合成的升级/回滚包，仅提供原创开源源码、离线分析/仿真脚本、构建工具与校验清单；当前升级与回滚记录均**尚未完成真机刷写与降级恢复验收**。刷写非官方修改固件存在**设备永久变砖、失去官方保修/RMA 资格、电池或无线异常及无法降级恢复**等不可逆风险，且可能违反游戏反作弊或电竞赛事规则。**本软件按“现状”（AS IS）提供，不附带任何明示或默示担保；使用前请务必完整阅读文末[《法律与免责声明》](#法律与免责声明--legal--liability-disclaimer)，一切后果由使用者自行承担。**
@@ -38,6 +40,19 @@
 **English:** This repository was renamed from `ViperV2-DAV4-FirmwareLab` to focus on **Razer Viper V2 Pro (USB 0x00A5 / Wireless 0x00A6)**, while DeathAdder V4 Pro (00BF/00BE) now lives in [`DeathAdderV4ProFirmwareTools`](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools). No vendor binaries, patched updaters, or rollback `.exe` files are distributed here. See `SHA256SUMS_PACKAGES.txt` and `packages-manifest.json` for checksums. Physical flashing, wireless stability, battery behavior, and rollback on real hardware remain **unverified**.
 
 ---
+
+## 离线复现与校验（3 步本地合成） / 3-Step Offline Build
+
+- **前置环境**：Windows + Python 3.10+。
+- **步骤 1（自备官方原版）**：前往[雷蛇官方支持页](https://mysupport.razer.com)搜索并下载 `ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe`。
+- **步骤 2（本地合成解锁包与回滚包）**：
+```powershell
+# 合成 Livehook 解锁包
+python stage10/v2_dispatch/patch_v2_updater.py livehook --official ".\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe" --out ".\out\ViperV2Pro_00A600A5_Unlock_v2.99.00.exe"
+# 合成官方回滚包
+python stage10/v2_dispatch/patch_v2_updater.py rollback --official ".\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe" --out ".\out\ViperV2Pro_00A600A5_Rollback_v2.01.01.exe"
+```
+- **步骤 3（核对 SHA-256）**：对照本页表格及 `SHA256SUMS_PACKAGES.txt` 执行 `Get-FileHash ".\out\*.exe" -Algorithm SHA256`。
 
 ## 法律与免责声明 / Legal & Liability Disclaimer
 
@@ -84,3 +99,9 @@ This project respects third-party intellectual property rights. If any rights ho
 
 - 完整功能开/关对比、专业术语说明、大白话解读及中英使用步骤，请查看：[USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)
 - Full Chinese/English feature breakdown (ON vs OFF, technical + plain language) and step-by-step usage guide: [USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)
+
+## 刷完怎么用 & 新手避坑 / Quick FAQ After Flashing
+
+1. **怎么确认刷成功了？** 打开配套驱动（[RazerConfig](https://github.com/qimosakuyu/RazerConfig)；毒蝰 V4 Pro 用 [ViperV4ProConfig](https://github.com/qimosakuyu/ViperV4ProConfig)）点击**刷新**，原本灰色的「高级传感器」底层选项亮起并可正常读回，即表示固件钩子已生效。
+2. **刷完还能开雷云（Razer Synapse）吗？** 刷机过程与用开源驱动调参时**必须完全退出雷云**，避免雷云后台抢占 HID 接口或把刚写好的寄存器覆盖回原厂值。
+3. **风险底线**：离线仿真与字节校验通过**不等于真机实测通过**，请务必同时生成并保留官方回滚包，切勿拿唯一主力鼠标盲刷未经真机验证的实验固件。
