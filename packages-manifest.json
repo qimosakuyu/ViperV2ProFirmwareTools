@@ -1,0 +1,37 @@
+{
+  "model": "Razer Viper V2 Pro",
+  "pids": {
+    "wired": "00A6",
+    "wireless": "00A5"
+  },
+  "updated_at": "2026-12-20",
+  "distributed_binaries": false,
+  "physical_flash_verified": false,
+  "policy": "Zero proprietary vendor firmware redistribution; checksums and clean-room tooling only.",
+  "official_input": {
+    "name": "ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe",
+    "version": "v2.01.01_r1",
+    "bytes": 4411328,
+    "sha256": "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626"
+  },
+  "packages": [
+    {
+      "role": "unlock",
+      "name": "ViperV2Pro_00A600A5_Unlock_v2.99.00.exe",
+      "version": "v2.99.00",
+      "bytes": 4400769,
+      "sha256": "b77eebce081018c20787d9ba966ea7d3a8796bf6b65f2bbe20f568b6e09a9d20",
+      "physical_flash_verified": false,
+      "notes": "Local unlocked candidate package (not distributed in this repository)."
+    },
+    {
+      "role": "rollback",
+      "name": "ViperV2Pro_00A600A5_Rollback_v2.01.01.exe",
+      "version": "v2.01.01",
+      "bytes": 4401332,
+      "sha256": "cc38e2d2ffc28a0da63f233f2e9535e157d2562d59b2ea50c71e928c48585883",
+      "physical_flash_verified": false,
+      "notes": "Local official-stock rollback package; SHA-256 matches previous ViperV2Pro_Official_Stock_v2.01.01_Rollback_OfflineCandidate.exe."
+    }
+  ]
+}
