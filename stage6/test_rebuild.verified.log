@@ -1,4 +1,0 @@
-v2 result PASS separate process restore; failure retained old snapshot
-v2 tuned PASS separate process restore; failure retained old snapshot
-dav4 result PASS separate process restore; failure retained old snapshot
-dav4 tuned PASS separate process restore; failure retained old snapshot

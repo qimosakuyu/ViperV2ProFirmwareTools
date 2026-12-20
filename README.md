@@ -6,7 +6,7 @@
 >
 > This is an independent, unofficial open-source research project **not affiliated with, authorized, sponsored, or endorsed by Razer Inc. or any hardware vendor**. This repository **does not distribute** proprietary vendor firmware or patched updaters/rollback executables—only original open-source code, offline analysis/simulation scripts, patch tooling, and checksum manifests. Current unlock and rollback package records **have not completed physical hardware flashing or downgrade validation**. Flashing modified firmware carries irreversible risks of **permanent bricking, voided warranty/RMA, hardware/battery/RF malfunction, and failed rollback**, and may violate game anti-cheat or tournament rules. **PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND; READ THE FULL [LEGAL & LIABILITY DISCLAIMER](#法律与免责声明--legal--liability-disclaimer) BEFORE USE. YOU ASSUME ALL RISK.**
 
-**仅适用于毒蝰 V2 Pro（00A6 有线 / 00A5 无线）。** 不适用于 Viper V3 Pro、DeathAdder V4 Pro 或其他型号。
+**仅适用于毒蝰 V2 Pro（00A5 有线 / 00A6 无线）。** 不适用于 Viper V3 Pro、DeathAdder V4 Pro 或其他型号。
 
 相关仓库：[毒蝰 V3 Pro（ViperFirmwareTools）](https://github.com/qimosakuyu/ViperFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
 
@@ -24,7 +24,7 @@
 - 机器可读清单见 [`packages-manifest.json`](packages-manifest.json)，纯文本校验文件见 [`SHA256SUMS_PACKAGES.txt`](SHA256SUMS_PACKAGES.txt)。
 - `ViperV2Pro_00A600A5_Rollback_v2.01.01.exe` 的 SHA-256（`cc38e2d2...`）与上一版离线回滚候选 `ViperV2Pro_Official_Stock_v2.01.01_Rollback_OfflineCandidate.exe` 字节完全一致。
 - `ViperV2Pro_00A600A5_Unlock_v2.99.00.exe` 为 2026-12-20 新构建的解锁候选包（SHA-256 `d4316559...`），区别于 2026-12-19 的 `Livehook_OfflineCandidate`（`6ce90ae2...`）。
-- 仓库原有的 `SHA256SUMS.txt` 与 `release-checksums.json` 保留不变，用于对应此前离线实验与补丁记录。
+- 仓库原有的 `SHA256SUMS.txt` 保留不变，用于对应此前离线实验与补丁记录。
 - **回滚包能够离线生成，不代表实体设备一定可以成功降级恢复。**
 
 ### 仓库迁移与结构说明
@@ -35,7 +35,7 @@
 - `stage2/`–`stage10/`：历史离线研究与测试脚本（含此前联合研究阶段的归档文件，其中 `dav4` 相关内容已同步拆出至独立仓库）。
 - `packages-manifest.json` / `SHA256SUMS_PACKAGES.txt`：2026-12-20 升级包与回滚包校验清单。
 
-**English:** This repository was renamed from `ViperV2-DAV4-FirmwareLab` to focus on **Razer Viper V2 Pro (00A6/00A5)**, while DeathAdder V4 Pro (00BF/00BE) now lives in [`DeathAdderV4ProFirmwareTools`](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools). No vendor binaries, patched updaters, or rollback `.exe` files are distributed here. See `SHA256SUMS_PACKAGES.txt` and `packages-manifest.json` for checksums. Physical flashing, wireless stability, battery behavior, and rollback on real hardware remain **unverified**.
+**English:** This repository was renamed from `ViperV2-DAV4-FirmwareLab` to focus on **Razer Viper V2 Pro (USB 0x00A5 / Wireless 0x00A6)**, while DeathAdder V4 Pro (00BF/00BE) now lives in [`DeathAdderV4ProFirmwareTools`](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools). No vendor binaries, patched updaters, or rollback `.exe` files are distributed here. See `SHA256SUMS_PACKAGES.txt` and `packages-manifest.json` for checksums. Physical flashing, wireless stability, battery behavior, and rollback on real hardware remain **unverified**.
 
 ---
 
@@ -80,7 +80,6 @@ This project is licensed under the [MIT License](LICENSE). TO THE MAXIMUM EXTENT
 
 This project respects third-party intellectual property rights. If any rights holder believes that material in this repository infringes their rights, please contact the maintainer via GitHub Issues or public profile contact details with specific identification and supporting basis for prompt, good-faith review and removal where appropriate.
 
-<!-- BILINGUAL_GUIDE_LINK -->
 ## 中英使用说明与功能详解 / Bilingual Usage & Feature Guide
 
 - 完整功能开/关对比、专业术语说明、大白话解读及中英使用步骤，请查看：[USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)
