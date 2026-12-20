@@ -20,7 +20,7 @@ typedef void (*stock_0b_fn)(void);
 
 void overlay(void) {
     volatile uint8_t *p = PKT_BUF;
-    if (p[7] != 0x86u) {
+    if (p[6] != 0x0Bu || p[7] != 0x86u) {
         STOCK_0B_HANDLER();
         return;
     }
