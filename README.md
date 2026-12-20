@@ -12,6 +12,20 @@
 
 相关仓库：[毒蝰 V3 Pro（ViperV3ProFirmwareTools）](https://github.com/qimosakuyu/ViperV3ProFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
 
+## 核心解锁功能速览 / Key Features at a Glance
+
+通过 `0B:86` 实时 SPI 读写钩子与 16 槽 RAM 模式切换自动重放，配合轻量驱动 [RazerConfig](https://github.com/qimosakuyu/RazerConfig)（`DEV_SPI_ALLOW`），完整解锁 **PAW3950 全部 8 项底层传感器控制**（参数保存在 RAM 内存，切 DPI/回报率不掉；无线彻底关电源开关或断电后恢复原厂默认，重开 RazerConfig 一键写回）：
+
+- **传感器扫描帧率 8 档（`07:42` + `06:53` + `06:62`）**：覆盖原厂自适应、13K 低压稳态、13K–20K 竞技高频及极致无滤波高频档。
+- **硬件移动同步 / Motion Sync（`0D:48` bit0）**：随时开关；1000Hz 下开启平均多约 0.5ms（最坏 1.0ms），选配 HyperPolling 8K 接收器跑 8000Hz 时平均仅约 0.06ms（最坏 0.125ms）。
+- **静态自动降频 / CPI Downshift（`05:44` bit6）**：禁止慢速微调时传感器悄悄换挡降频，保证快慢甩枪手感完全一致。
+- **落地响应 4 档（`0C:4D` + `18:54`）**：6.25ms（`0x02/0x02`）、12.5ms（`0x04/0x04`）、450ms 稳态（`0x90/0x90`）、FW 高 CPI 档（`0x10/0x10`）。
+- **静止死区 3 档（`06:6B` mask `0x3F`）**：关闭 `0x00` / 中档 `0x20` / 高档 `0x3F`，打 FPS 推荐关闭。
+- **高 DPI 平滑 4 档（`0D:4F` mask `0x83`）**：关闭 `0x00` / 轻度 `0x80` / 中度 `0x81` / 重度 `0x82`。
+- **直线修正（`00:56`）与禁用传感器休眠（`00:40` bit7）**：支持实时开关；架枪零唤醒延迟，代价是无线续航下降。
+
+完整中英功能说明、每项开/关对比与 3 步离线构建步骤，请查看 [USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)。
+
 ## 2026-12-20 升级包与回滚包校验清单（不分发 exe）
 
 为与毒蝰 V3 Pro（`ViperV3ProFirmwareTools`）的零专有分发原则保持一致，本仓库与 Releases **不上传**任何 `.exe` 固件更新器或回滚包，仅记录本机对应产物的大小与 SHA-256 指纹，供校验与版本追踪。
