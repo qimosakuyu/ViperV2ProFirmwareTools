@@ -1,14 +1,20 @@
-/* Viper V2 Pro (v2.01.01_r1 Dev2) 0B:86 dispatcher shim for 0x26100..0x261FF (256 B cave).
- * Stock buffer layout at PKT_BUF (0x20003594):
- *   [0]=status, [1]=txid, [2..87]=payload (len at [5], cls at [6], cmd at [7], args at [8..]), [88]=xor(2..87).
+/* Viper V2 Pro (v2.01.01_r1 Dev2) 0B:86 persistent dispatcher for compacted M0 cave 0x2D7D8 (490 B).
+ * Mirrors Viper V3 Pro v1.16.00 r4 protocol:
+ *   op=1 WRITE: SPI write + readback + auto-upsert into 16-slot double-magic RAM table (0xEE if full)
+ *   op=2 READ:  SPI read (never persisted)
+ *   op=3 CLEAR: clear persistent RAM override table
+ *   op=4 QUERY: return persistent override count in p[11]
+ *   SPI_BUSY != 0 -> status=3, p[8]=0xBB (0 SPI transfers)
  * Offline Unicorn simulation only. No hardware/flashing claims.
  */
 #include <stdint.h>
 
-#define PKT_BUF       ((volatile uint8_t *)0x20003594u)
-#define SPI_BUSY      (*(volatile uint8_t *)0x20003316u)
-#define SAFE_RAM_BASE ((volatile uint32_t *)0x2001F000u)
-#define SAFE_MAGIC    0x56323836u /* "V286" */
+#define PKT_BUF          ((volatile uint8_t *)0x20003594u)
+#define SPI_BUSY         (*(volatile uint8_t *)0x20003316u)
+#define PERSIST_RAM_BASE ((volatile uint32_t *)0x2001F000u)
+#define PERSIST_MAGIC1   0x56323136u /* "V216" */
+#define PERSIST_MAGIC2   0xA9CDCEC9u /* ~PERSIST_MAGIC1 */
+#define PERSIST_MAX      16u
 
 typedef uint32_t (*spi_read_fn)(uint32_t reg);
 typedef void (*spi_write_fn)(uint32_t reg, uint32_t val);
@@ -25,21 +31,36 @@ void overlay(void) {
         return;
     }
 
-    uint8_t len  = p[5];
     uint8_t op   = p[8];
     uint8_t bank = p[9];
     uint8_t reg  = p[10];
     uint8_t val  = p[11];
 
-    if (len != 4u || bank > 0x18u || reg >= 0x7Fu) {
+    if (p[5] != 4u) {
         p[0] = 5u;
         return;
     }
-    if (op == 2u && val != 0u) {
-        p[0] = 5u;
+
+    volatile uint32_t *ram = PERSIST_RAM_BASE;
+    uint32_t valid = (ram[0] == PERSIST_MAGIC1 && ram[1] == PERSIST_MAGIC2 && ram[2] <= PERSIST_MAX);
+    uint32_t cnt = valid ? ram[2] : 0u;
+
+    /* op=3 CLEAR / op=4 QUERY */
+    if (op == 3u || op == 4u) {
+        if (op == 3u) {
+            ram[0] = PERSIST_MAGIC1;
+            ram[1] = PERSIST_MAGIC2;
+            ram[2] = 0u;
+            cnt = 0u;
+        }
+        p[8]  = 0xAAu;
+        p[9]  = 0u;
+        p[10] = 0u;
+        p[11] = (uint8_t)cnt;
         return;
     }
-    if (op != 1u && op != 2u) {
+
+    if ((op != 1u && op != 2u) || bank > 0x18u || reg >= 0x7Fu || (op == 2u && val != 0u)) {
         p[0] = 5u;
         return;
     }
@@ -50,24 +71,41 @@ void overlay(void) {
         return;
     }
 
+    uint32_t slot = PERSIST_MAX;
+    uint32_t key = ((uint32_t)bank << 16) | ((uint32_t)reg << 8);
+    if (op == 1u) {
+        if (!valid) {
+            ram[0] = PERSIST_MAGIC1;
+            ram[1] = PERSIST_MAGIC2;
+            ram[2] = 0u;
+        } else {
+            for (uint32_t i = 0u; i < cnt; i++) {
+                if ((ram[3u + i] & 0xFFFF00u) == key) {
+                    slot = i;
+                    break;
+                }
+            }
+        }
+        if (slot == PERSIST_MAX && cnt >= PERSIST_MAX) {
+            p[0] = 3u;
+            p[8] = 0xEEu;
+            return;
+        }
+    }
+
     if (bank != 0u) {
         STOCK_SPI_WRITE(0x7Fu, bank);
     }
 
-    uint8_t rb;
     if (op == 1u) {
         STOCK_SPI_WRITE(reg, val);
-        rb = (uint8_t)STOCK_SPI_READ(reg);
-        volatile uint32_t *slot = SAFE_RAM_BASE;
-        if (slot[0] != SAFE_MAGIC) {
-            slot[0] = SAFE_MAGIC;
-            slot[1] = 0u;
+        if (slot == PERSIST_MAX) {
+            slot = cnt;
+            ram[2] = cnt + 1u;
         }
-        slot[1] += 1u;
-        slot[2] = ((uint32_t)bank << 16) | ((uint32_t)reg << 8) | (uint32_t)rb;
-    } else {
-        rb = (uint8_t)STOCK_SPI_READ(reg);
+        ram[3u + slot] = key | (uint32_t)val;
     }
+    uint8_t rb = (uint8_t)STOCK_SPI_READ(reg);
 
     if (bank != 0u) {
         STOCK_SPI_WRITE(0x7Fu, 0u);

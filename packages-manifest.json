@@ -19,10 +19,10 @@
       "role": "unlock",
       "name": "ViperV2Pro_00A600A5_Unlock_v2.99.00.exe",
       "version": "v2.99.00",
-      "bytes": 4400769,
-      "sha256": "b77eebce081018c20787d9ba966ea7d3a8796bf6b65f2bbe20f568b6e09a9d20",
+      "bytes": 4400776,
+      "sha256": "d4316559a62de0ff29003c260e4b491e6657b0ae2f9ac57518952e54b38e4f30",
       "physical_flash_verified": false,
-      "notes": "Local unlocked candidate package (not distributed in this repository)."
+      "notes": "Local unlocked candidate package with p[6]==0x0B guard (430B hook + 210B 16-slot RAM replay; not distributed in this repository)."
     },
     {
       "role": "rollback",

@@ -16,14 +16,14 @@
 
 | 类型 | 文件名 | 版本 | 大小 (Bytes) | SHA-256 | 真机刷写/降级验证 |
 |---|---|---|---|---|---|
-| 升级候选（Unlock） | `ViperV2Pro_00A600A5_Unlock_v2.99.00.exe` | `v2.99.00` | `4400769` | `b77eebce081018c20787d9ba966ea7d3a8796bf6b65f2bbe20f568b6e09a9d20` | 未验证 |
+| 升级候选（Unlock） | `ViperV2Pro_00A600A5_Unlock_v2.99.00.exe` | `v2.99.00` | `4400776` | `d4316559a62de0ff29003c260e4b491e6657b0ae2f9ac57518952e54b38e4f30` | 未验证 |
 | 回滚包（Rollback） | `ViperV2Pro_00A600A5_Rollback_v2.01.01.exe` | `v2.01.01` | `4401332` | `cc38e2d2ffc28a0da63f233f2e9535e157d2562d59b2ea50c71e928c48585883` | 未验证 |
 | 官方原版输入（Stock） | `ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe` | `v2.01.01_r1` | `4411328` | `7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626` | 官方原版只读输入 |
 
 说明：
 - 机器可读清单见 [`packages-manifest.json`](packages-manifest.json)，纯文本校验文件见 [`SHA256SUMS_PACKAGES.txt`](SHA256SUMS_PACKAGES.txt)。
 - `ViperV2Pro_00A600A5_Rollback_v2.01.01.exe` 的 SHA-256（`cc38e2d2...`）与上一版离线回滚候选 `ViperV2Pro_Official_Stock_v2.01.01_Rollback_OfflineCandidate.exe` 字节完全一致。
-- `ViperV2Pro_00A600A5_Unlock_v2.99.00.exe` 为 2026-12-20 新构建的解锁候选包（SHA-256 `b77eebce...`），区别于 2026-12-19 的 `Livehook_OfflineCandidate`（`6ce90ae2...`）。
+- `ViperV2Pro_00A600A5_Unlock_v2.99.00.exe` 为 2026-12-20 新构建的解锁候选包（SHA-256 `d4316559...`），区别于 2026-12-19 的 `Livehook_OfflineCandidate`（`6ce90ae2...`）。
 - 仓库原有的 `SHA256SUMS.txt` 与 `release-checksums.json` 保留不变，用于对应此前离线实验与补丁记录。
 - **回滚包能够离线生成，不代表实体设备一定可以成功降级恢复。**
 

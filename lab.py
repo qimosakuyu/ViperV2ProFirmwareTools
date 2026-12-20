@@ -3,13 +3,16 @@ import argparse
 import json
 from pathlib import Path
 from v2 import engine as v2
-from dav4 import engine as dav4
+try:
+    from dav4 import engine as dav4
+except ImportError:
+    dav4 = None
 from tables import decode, digest, ENTRIES, groups, inventory, plan, require, PIN
 import compact
 import emulate
 import runtime
 
-ENGINES = {"v2":v2,"dav4":dav4}
+ENGINES = {"v2": v2, **({"dav4": dav4} if dav4 is not None else {})}
 DEFAULT = {"v2":[7000],"dav4":[4000,10000]}
 
 def unique(pairs):
