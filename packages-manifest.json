@@ -1,8 +1,8 @@
 {
   "model": "Razer Viper V2 Pro",
   "pids": {
-    "wired": "00A6",
-    "wireless": "00A5"
+    "wired": "00A5",
+    "wireless": "00A6"
   },
   "updated_at": "2026-12-20",
   "distributed_binaries": false,
