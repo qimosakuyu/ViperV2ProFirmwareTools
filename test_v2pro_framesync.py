@@ -741,6 +741,15 @@ def run_all() -> None:
     assert (h.ppi_chen & (1 << 8)) == 0 and h.sensor[(7, 0x42)] == 0x2D
     ok("T25 Wired transport disarm & restore", "PPI disarmed, 0x2D restored")
 
+    # T26: Internal firmware version reported via 00:81 / 00:87 bumped to v2.99.00
+    h = FrameSyncHarness(patched, meta)
+    h.uc.mem_write(0x2002EC16, patched[bv.INTERNAL_VER_VA - bv.BASE : bv.INTERNAL_VER_VA - bv.BASE + 16])
+    r81 = h.call_0b86(b"", cmd_class=0x00, cmd_id=0x81, data_size=2)
+    r87 = h.call_0b86(b"", cmd_class=0x00, cmd_id=0x87, data_size=4)
+    assert r81[0] == 2 and r81[8:10] == bytes([2, 99])
+    assert r87[0] == 2 and r87[8:12] == bytes([2, 99, 0, 0])
+    ok("T26 Internal FW version (00:81 / 00:87)", "reports v2.99.00 (02 63 00 00)")
+
     print(f"\nALL {passed}/{passed} V2PRO FRAMESYNC TESTS PASSED")
 
 

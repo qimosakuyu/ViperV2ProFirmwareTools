@@ -81,6 +81,9 @@ ZIP_LEN_OFFSET = 0x0001FA35
 UPGRADE_GATE_VER = "2.99.00"
 ROLLBACK_GATE_VER = "9.99.99"
 STOCK_VER = "2.01.01"
+INTERNAL_VER_VA = 0x0003A7E6       # copied to RAM 0x2002EC16 on boot; read by 00:81 & 00:87
+INTERNAL_VER_STOCK = bytes([2, 1, 1])
+INTERNAL_VER_PATCHED = bytes([2, 99, 0])  # v2.99.00 matches UPGRADE_GATE_VER
 
 
 def encode_bl(src: int, dst: int) -> bytes:
@@ -703,6 +706,10 @@ def build_framesync_image(stock_img: bytes) -> tuple[bytes, dict]:
     # 5. Install 0B:86 hook and motion_burst_poll Frame Sync hook
     mut[HOOK_0B_CALL_SITE - BASE : HOOK_0B_CALL_SITE - BASE + 4] = encode_bl(HOOK_0B_CALL_SITE, fn_0b86)
     mut[HOOK_BURST_CALL_SITE - BASE : HOOK_BURST_CALL_SITE - BASE + 4] = encode_bl(HOOK_BURST_CALL_SITE, fn_burst_hook)
+
+    # 6. Bump internal firmware version (00:81 / 00:87) from v2.01.01 -> v2.99.00
+    assert mut[INTERNAL_VER_VA - BASE : INTERNAL_VER_VA - BASE + 3] == INTERNAL_VER_STOCK
+    mut[INTERNAL_VER_VA - BASE : INTERNAL_VER_VA - BASE + 3] = INTERNAL_VER_PATCHED
 
     assert len(mut) == SIZE
     meta = {
