@@ -12,6 +12,28 @@
 
 相关仓库：[毒蝰 V3 Pro（ViperV3ProFirmwareTools）](https://github.com/qimosakuyu/ViperV3ProFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
 
+## 满血硬件帧同步（Full Hardware Frame Sync · v2.99.00）
+
+与 [ViperV3ProFirmwareTools](https://github.com/qimosakuyu/ViperV3ProFirmwareTools)、[ViperMiniSEFirmwareTools](https://github.com/qimosakuyu/ViperMiniSEFirmwareTools)、[DeathAdderV3ProFirmwareTools](https://github.com/qimosakuyu/DeathAdderV3ProFirmwareTools) 对齐，现已为 **毒蝰 V2 Pro（`00A6/00A5`, `v2.01.01_r1`）** 完整移植硬件闭环帧同步引擎（冷启动默认关闭，通过 `0B:86 op=0x10/0x11/0x12` 动态开关与遥测）：
+
+- **100% 无损原位压缩（镜像总长 `85,980 B` 不变）**：压缩 PAW3950 上电大表（190 ops）、`M0..M3` 模式表及 7 处可验证重复/循环块（`D1..D7`），原位腾出 10 个代码槽位（`4,249 B` ARM Cortex-M4 Thumb-2 代码，ARM GCC 14.2.1 `-Wall -Wextra -Werror` 零警告）。
+- **Ghidra 反编译实锤硬件地址**：
+  - `MOTION` 物理引脚：`P1.00`（`0x20`，`GPIOTE_CONFIG0 = 0x00022001`）→ `PPI CH8` → `TIMER4 CAPTURE1/CC1`（1 MHz 无线时基）。
+  - 无线时基与状态 SRAM：`STK_TRANSPORT_MODE=0x20003050`、`STK_SENSOR_MODE=0x20003305`、`STK_SPI_BUSY=0x20003316`、`STK_POLL_INTERVAL=0x20004496`、`STK_TBASE_US=0x200044CC`、`STK_HALF_SLOT=0x200044DE`、`STK_RF_STATE=0x20004F38`。
+  - 持久化与帧同步 RAM（全部严格位于 `0x20020000` RAM ISR 边界之下）：`PERSIST_RAM=0x2001F000`、`FS_STATE_VA=0x2001FF40`（64 B）、`FS_SNAP_VA=0x2001FF80`（4 B）。
+- **全功能无阉割**：硬件 `GPIOTE+PPI+TIMER4` 零 CPU 延迟捕沿、D=1/D=2 1/4 阻尼自适应锁相（支持 1K/2K/4K 及 Opt-In 8K 禁写子时隙保护）、`07:42` 接管前读快照与关闭/断联精准恢复、P0-01 Bank-0 防砖隔离、P1-05 休眠唤醒热重武装、P1-06 `IDLE_HOLD` 4-edge 迟滞、3 次故障 `FAULT_LATCH` + `RESET` 恢复，以及完整向后兼容 `0B:86` 16 槽持久化钩子。
+- **离线验证状态**：Unicorn ARM Cortex-M4 闭环仿真测试 `test_v2pro_framesync.py` **25/25 PASS**；实机刷写与真机长期稳态 **未验证**。
+
+### 离线构建与仿真验收命令
+
+```powershell
+# 1. 运行 25 项完整无损等价性 + 0B:86 + 硬件帧同步闭环仿真测试
+python test_v2pro_framesync.py
+
+# 2. 离线合成满血帧同步升级包与原厂回滚包（严格只读官方原版 EXE）
+python build_v2pro_framesync.py --official "path\to\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe" --out-dir out
+```
+
 ## 核心解锁功能速览 / Key Features at a Glance
 
 通过 `0B:86` 实时 SPI 读写钩子与 16 槽 RAM 模式切换自动重放，配合轻量驱动 [RazerConfig](https://github.com/qimosakuyu/RazerConfig)（`DEV_SPI_ALLOW`），完整解锁 **PAW3950 全部 8 项底层传感器控制**（参数保存在 RAM 内存，切 DPI/回报率不掉；无线彻底关电源开关或断电后恢复原厂默认，重开 RazerConfig 一键写回）：
