@@ -84,6 +84,7 @@ STOCK_VER = "2.01.01"
 INTERNAL_VER_VA = 0x0003A7E6       # copied to RAM 0x2002EC16 on boot; read by 00:81 & 00:87
 INTERNAL_VER_STOCK = bytes([2, 1, 1])
 INTERNAL_VER_PATCHED = bytes([2, 99, 0])  # v2.99.00 matches UPGRADE_GATE_VER
+TXPOWER_PATCH_VAS = (0x000314C4, 0x00039DD8)  # movs r1, #4 (04 21) -> #8 (08 21) for +8 dBm RADIO->TXPOWER
 
 
 def encode_bl(src: int, dst: int) -> bytes:
@@ -633,7 +634,7 @@ def _build_loop_d6() -> bytes:
     return bytes(code)
 
 
-def build_framesync_image(stock_img: bytes) -> tuple[bytes, dict]:
+def build_framesync_image(stock_img: bytes, *, txpower8: bool = False) -> tuple[bytes, dict]:
     assert len(stock_img) == SIZE
     blob, offsets = build_lossless_blob(stock_img)
     sections, symbols, _ = compile_framesync_elf()
@@ -710,6 +711,12 @@ def build_framesync_image(stock_img: bytes) -> tuple[bytes, dict]:
     # 6. Bump internal firmware version (00:81 / 00:87) from v2.01.01 -> v2.99.00
     assert mut[INTERNAL_VER_VA - BASE : INTERNAL_VER_VA - BASE + 3] == INTERNAL_VER_STOCK
     mut[INTERNAL_VER_VA - BASE : INTERNAL_VER_VA - BASE + 3] = INTERNAL_VER_PATCHED
+
+    # 7. Optional +8 dBm RADIO->TXPOWER unlock (stock +4 dBm -> +8 dBm)
+    if txpower8:
+        for va in TXPOWER_PATCH_VAS:
+            assert mut[va - BASE : va - BASE + 2] == b"\x04\x21", f"TXPOWER drift @ {va:#x}"
+            mut[va - BASE : va - BASE + 2] = b"\x08\x21"
 
     assert len(mut) == SIZE
     meta = {
@@ -821,15 +828,17 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Build Viper V2 Pro full hardware Frame Sync firmware EXE")
     ap.add_argument("--official", required=True, help="Path to stock Viper V2 Pro v2.01.01_r1 updater EXE")
     ap.add_argument("--out-dir", default=str(HERE / "out"), help="Output directory")
+    ap.add_argument("--txpower8", action="store_true", help="Unlock nRF52840 RADIO->TXPOWER from +4 dBm to +8 dBm")
     args = ap.parse_args()
 
     official_exe = Path(args.official)
     out_dir = Path(args.out_dir)
     stock_dev2 = load_stock_dev2(official_exe)
-    patched_dev2, meta = build_framesync_image(stock_dev2)
+    patched_dev2, meta = build_framesync_image(stock_dev2, txpower8=args.txpower8)
     print("BUILD META:", meta)
 
-    fs_out = out_dir / f"ViperV2Pro_00A600A5_FrameSync_v{UPGRADE_GATE_VER}.exe"
+    tag = "_MaxRF8dBm" if args.txpower8 else ""
+    fs_out = out_dir / f"ViperV2Pro_00A600A5_FrameSync{tag}_v{UPGRADE_GATE_VER}.exe"
     rb_out = out_dir / f"ViperV2Pro_00A600A5_Rollback_v{STOCK_VER}.exe"
     print("FRAMESYNC:", build_sfx(official_exe, fs_out, patched_dev2, UPGRADE_GATE_VER))
     print("ROLLBACK :", build_sfx(official_exe, rb_out, None, ROLLBACK_GATE_VER))

@@ -750,6 +750,13 @@ def run_all() -> None:
     assert r87[0] == 2 and r87[8:12] == bytes([2, 99, 0, 0])
     ok("T26 Internal FW version (00:81 / 00:87)", "reports v2.99.00 (02 63 00 00)")
 
+    # T27: Optional --txpower8 (+8 dBm RADIO->TXPOWER) patch verification
+    patched_8dbm, _ = bv.build_framesync_image(stock, txpower8=True)
+    for va in bv.TXPOWER_PATCH_VAS:
+        assert patched[va - bv.BASE : va - bv.BASE + 2] == b"\x04\x21"
+        assert patched_8dbm[va - bv.BASE : va - bv.BASE + 2] == b"\x08\x21"
+    ok("T27 Optional +8 dBm RADIO->TXPOWER (--txpower8)", "verified +4 dBm default & +8 dBm opt-in")
+
     print(f"\nALL {passed}/{passed} V2PRO FRAMESYNC TESTS PASSED")
 
 
