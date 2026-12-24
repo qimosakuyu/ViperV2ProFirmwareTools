@@ -48,7 +48,6 @@ def parse_dotnet_resources(res_bytes: bytes) -> dict:
         pos += slen
     if pos % 8:
         pos += 8 - (pos % 8)
-    name_hashes_pos = pos
     pos += 4 * num_res
     name_offsets = struct.unpack_from('<' + 'I' * num_res, res_bytes, pos)
     pos += 4 * num_res
@@ -67,7 +66,6 @@ def parse_dotnet_resources(res_bytes: bytes) -> dict:
             entries[name] = {'val': val, 'str_offset': vpos, 'str_len': slen}
         else:
             entries[name] = {'kind': kind, 'vpos': vpos}
-    _ = name_hashes_pos
     return entries
 
 
@@ -81,7 +79,6 @@ def decode_ihex(entries: dict, prefix: str) -> bytes:
     base = 0
     for _, line in items:
         rec = bytes.fromhex(line.strip()[1:])
-        n = rec[0]
         addr = int.from_bytes(rec[1:3], 'big')
         kind = rec[3]
         payload = rec[4:-1]
@@ -115,6 +112,59 @@ def calc_pe_checksum(data: bytes) -> int:
     return (total + n) & 0xFFFFFFFF
 
 
+def repack_and_verify_sfx(
+    raw_prefix: bytes,
+    old_zip: zipfile.ZipFile,
+    new_res: bytes,
+    output_exe: Path,
+    expected_ver: str,
+    expected_dev1: bytes,
+    expected_dev2: bytes,
+) -> tuple[bytes, bytes]:
+    zbuf = io.BytesIO()
+    with zipfile.ZipFile(zbuf, 'w') as nz:
+        for info in old_zip.infolist():
+            data = new_res if info.filename == 'DeviceUpdater.resources' else old_zip.read(info.filename)
+            zi = zipfile.ZipInfo(filename=info.filename, date_time=info.date_time)
+            zi.compress_type = info.compress_type
+            zi.external_attr = info.external_attr
+            nz.writestr(zi, data, compress_type=info.compress_type)
+    zip_bytes = zbuf.getvalue()
+
+    sfx_mut = bytearray(raw_prefix)
+    struct.pack_into('<Q', sfx_mut, ZIP_LEN_OFFSET, len(zip_bytes))
+    pe_off, = struct.unpack_from('<I', sfx_mut, 0x3C)
+    opt_magic, = struct.unpack_from('<H', sfx_mut, pe_off + 24)
+    require(opt_magic in (0x10B, 0x20B), f'Unsupported PE magic: 0x{opt_magic:X}')
+    dd_off = pe_off + 24 + (96 if opt_magic == 0x10B else 112)
+    struct.pack_into('<II', sfx_mut, dd_off + 4 * 8, 0, 0)
+
+    final_exe = bytearray(sfx_mut) + zip_bytes
+    csum_off = pe_off + 24 + 64
+    struct.pack_into('<I', final_exe, csum_off, calc_pe_checksum(final_exe))
+
+    tmp_out = output_exe.with_name(f'.{output_exe.name}.{os.getpid()}.tmp')
+    try:
+        tmp_out.write_bytes(final_exe)
+        rb = tmp_out.read_bytes()
+        require(calc_pe_checksum(rb) == struct.unpack_from('<I', rb, csum_off)[0], 'PE CheckSum mismatch')
+        require(struct.unpack_from('<II', rb, dd_off + 32) == (0, 0), 'Authenticode cert table not zeroed')
+        rb_zip_len, = struct.unpack_from('<Q', rb, ZIP_LEN_OFFSET)
+        require(rb_zip_len == len(zip_bytes), 'ZIP length mismatch')
+        with zipfile.ZipFile(io.BytesIO(rb[ZIP_START_OFFSET:ZIP_START_OFFSET + rb_zip_len]), 'r') as rb_zip:
+            require(rb_zip.testzip() is None, 'ZIP CRC check failed')
+            rb_entries = parse_dotnet_resources(rb_zip.read('DeviceUpdater.resources'))
+        require(rb_entries['DevFWVer2']['val'] == expected_ver, 'DevFWVer2 not updated')
+        require(decode_ihex(rb_entries, 'Dev1FWLine') == expected_dev1, 'Dev1 altered!')
+        rb_dev2 = decode_ihex(rb_entries, 'Dev2FWLine')
+        require(rb_dev2 == expected_dev2, 'Dev2 altered!' if expected_ver == '2.99.00' else 'Dev2 patched image mismatch!')
+        tmp_out.replace(output_exe)
+        return rb, rb_dev2
+    finally:
+        if tmp_out.exists():
+            tmp_out.unlink()
+
+
 def build_v2_rollback(official_exe: Path, output_exe: Path, force: bool = False) -> dict:
     require(official_exe.is_file(), f'Official EXE not found: {official_exe}')
     require(official_exe.resolve() != output_exe.resolve(), 'Refusing to overwrite official EXE')
@@ -139,46 +189,9 @@ def build_v2_rollback(official_exe: Path, output_exe: Path, force: bool = False)
     so = dev2_ver['str_offset']
     res_mut[so:so + 7] = b'2.99.00'
 
-    zbuf = io.BytesIO()
-    with zipfile.ZipFile(zbuf, 'w') as nz:
-        for info in old_zip.infolist():
-            data = bytes(res_mut) if info.filename == 'DeviceUpdater.resources' else old_zip.read(info.filename)
-            zi = zipfile.ZipInfo(filename=info.filename, date_time=info.date_time)
-            zi.compress_type = info.compress_type
-            zi.external_attr = info.external_attr
-            nz.writestr(zi, data, compress_type=info.compress_type)
-    zip_bytes = zbuf.getvalue()
-
-    sfx_mut = bytearray(raw[:ZIP_START_OFFSET])
-    struct.pack_into('<Q', sfx_mut, ZIP_LEN_OFFSET, len(zip_bytes))
-    pe_off, = struct.unpack_from('<I', sfx_mut, 0x3C)
-    opt_magic, = struct.unpack_from('<H', sfx_mut, pe_off + 24)
-    require(opt_magic in (0x10B, 0x20B), f'Unsupported PE magic: 0x{opt_magic:X}')
-    dd_off = pe_off + 24 + (96 if opt_magic == 0x10B else 112)
-    struct.pack_into('<II', sfx_mut, dd_off + 4 * 8, 0, 0)
-
-    final_exe = bytearray(sfx_mut) + zip_bytes
-    csum_off = pe_off + 24 + 64
-    struct.pack_into('<I', final_exe, csum_off, calc_pe_checksum(final_exe))
-
-    tmp_out = output_exe.with_name(f'.{output_exe.name}.{os.getpid()}.tmp')
-    try:
-        tmp_out.write_bytes(final_exe)
-        rb = tmp_out.read_bytes()
-        require(calc_pe_checksum(rb) == struct.unpack_from('<I', rb, csum_off)[0], 'PE CheckSum mismatch')
-        require(struct.unpack_from('<II', rb, dd_off + 32) == (0, 0), 'Authenticode cert table not zeroed')
-        rb_zip_len, = struct.unpack_from('<Q', rb, ZIP_LEN_OFFSET)
-        require(rb_zip_len == len(zip_bytes), 'ZIP length mismatch')
-        rb_zip = zipfile.ZipFile(io.BytesIO(rb[ZIP_START_OFFSET:ZIP_START_OFFSET + rb_zip_len]), 'r')
-        require(rb_zip.testzip() is None, 'ZIP CRC check failed')
-        rb_entries = parse_dotnet_resources(rb_zip.read('DeviceUpdater.resources'))
-        require(rb_entries['DevFWVer2']['val'] == '2.99.00', 'DevFWVer2 not updated')
-        require(decode_ihex(rb_entries, 'Dev1FWLine') == off_dev1, 'Dev1 altered!')
-        require(decode_ihex(rb_entries, 'Dev2FWLine') == off_dev2, 'Dev2 altered!')
-        tmp_out.replace(output_exe)
-    finally:
-        if tmp_out.exists():
-            tmp_out.unlink()
+    rb, _ = repack_and_verify_sfx(
+        raw[:ZIP_START_OFFSET], old_zip, bytes(res_mut), output_exe, '2.99.00', off_dev1, off_dev2
+    )
 
     return {
         'output_exe': str(output_exe),

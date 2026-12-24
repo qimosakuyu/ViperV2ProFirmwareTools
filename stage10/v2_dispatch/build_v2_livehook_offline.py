@@ -3,7 +3,7 @@ Mirrors the V3 Pro v1.16.00 r4 packaging flow:
   - Reads an unmodified stock ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe
   - Losslessly compacts all 4 stock mode tables (M0..M3) via compact.pack('v2', ...)
     so M0 cave 0x2D7D8 (490 B) and M1 cave 0x2DA90 (492 B) are genuine zero-filled caves
-  - Installs verified hook_0b86.thumb (430/490 B) at 0x2D7D8 and replay_v2.thumb (210/492 B) at 0x2DA90
+  - Installs verified hook_0b86.thumb (484/490 B) at 0x2D7D8 and replay_v2.thumb (210/492 B) at 0x2DA90
   - Patches 0x36D30 (BL 0x2D7D8), 0x391A8 (B.W 0x2DA90), and bumps DevFWVer2 (2.01.01 -> 2.99.00)
   - Strips Authenticode cert table, updates SFX ZIP length, recomputes PE CheckSum
   - Re-reads and verifies ZIP CRC, DevFWVer2, Dev1 integrity, and Dev2 patched image exact match
@@ -34,7 +34,7 @@ from build_v2_rollback_offline import (
     calc_pe_checksum,
     decode_ihex,
     parse_dotnet_resources,
-    read_7bit_int,
+    repack_and_verify_sfx,
 )
 from tables import require
 from test_v2_dispatch import (
@@ -52,7 +52,7 @@ from test_v2_dispatch import (
 )
 from v2.engine import BASE, SIZE
 
-EXPECTED_HOOK_SHA256 = '51c53bad71fc8db3af8ef84829792eb450da7042192a3b2d0199480b8d4a643d'
+EXPECTED_HOOK_SHA256 = '0ff1db3202af2a0202ce454131f02680a19227ec948a06fda6c8d3e6e6ed56b3'
 EXPECTED_REPLAY_SHA256 = '274817ea8afa5573a231e6b429b406ea682479b41ad24714e691c30604b906d9'
 UPGRADE_GATE_VER = '2.99.00'
 
@@ -160,48 +160,10 @@ def build_v2_livehook_offline(official_exe: Path, output_exe: Path, force: bool 
 
     new_res = patch_dotnet_resources_ihex_in_place(res_bytes, BASE, dev2_patched, UPGRADE_GATE_VER)
 
-    zbuf = io.BytesIO()
-    with zipfile.ZipFile(zbuf, 'w') as nz:
-        for info in old_zip.infolist():
-            data = new_res if info.filename == 'DeviceUpdater.resources' else old_zip.read(info.filename)
-            zi = zipfile.ZipInfo(filename=info.filename, date_time=info.date_time)
-            zi.compress_type = info.compress_type
-            zi.external_attr = info.external_attr
-            nz.writestr(zi, data, compress_type=info.compress_type)
-    zip_bytes = zbuf.getvalue()
-
-    sfx_mut = bytearray(raw[:ZIP_START_OFFSET])
-    struct.pack_into('<Q', sfx_mut, ZIP_LEN_OFFSET, len(zip_bytes))
-    pe_off, = struct.unpack_from('<I', sfx_mut, 0x3C)
-    opt_magic, = struct.unpack_from('<H', sfx_mut, pe_off + 24)
-    require(opt_magic in (0x10B, 0x20B), f'Unsupported PE magic: 0x{opt_magic:X}')
-    dd_off = pe_off + 24 + (96 if opt_magic == 0x10B else 112)
-    struct.pack_into('<II', sfx_mut, dd_off + 4 * 8, 0, 0)
-
-    final_exe = bytearray(sfx_mut) + zip_bytes
-    csum_off = pe_off + 24 + 64
-    struct.pack_into('<I', final_exe, csum_off, calc_pe_checksum(final_exe))
-
-    tmp_out = output_exe.with_name(f'.{output_exe.name}.{os.getpid()}.tmp')
-    try:
-        tmp_out.write_bytes(final_exe)
-        rb = tmp_out.read_bytes()
-        require(calc_pe_checksum(rb) == struct.unpack_from('<I', rb, csum_off)[0], 'PE CheckSum mismatch')
-        require(struct.unpack_from('<II', rb, dd_off + 32) == (0, 0), 'Authenticode cert table not zeroed')
-        rb_zip_len, = struct.unpack_from('<Q', rb, ZIP_LEN_OFFSET)
-        require(rb_zip_len == len(zip_bytes), 'ZIP length mismatch')
-        rb_zip = zipfile.ZipFile(io.BytesIO(rb[ZIP_START_OFFSET:ZIP_START_OFFSET + rb_zip_len]), 'r')
-        require(rb_zip.testzip() is None, 'ZIP CRC check failed')
-        rb_entries = parse_dotnet_resources(rb_zip.read('DeviceUpdater.resources'))
-        require(rb_entries['DevFWVer2']['val'] == UPGRADE_GATE_VER, 'DevFWVer2 not updated')
-        require(decode_ihex(rb_entries, 'Dev1FWLine') == off_dev1, 'Dev1 altered!')
-        rb_dev2 = decode_ihex(rb_entries, 'Dev2FWLine')
-        require(rb_dev2 == dev2_patched, 'Dev2 patched image mismatch!')
-        diffs = [i for i in range(len(off_dev2)) if off_dev2[i] != rb_dev2[i]]
-        tmp_out.replace(output_exe)
-    finally:
-        if tmp_out.exists():
-            tmp_out.unlink()
+    rb, rb_dev2 = repack_and_verify_sfx(
+        raw[:ZIP_START_OFFSET], old_zip, new_res, output_exe, UPGRADE_GATE_VER, off_dev1, dev2_patched
+    )
+    diffs = [i for i in range(len(off_dev2)) if off_dev2[i] != rb_dev2[i]]
 
     return {
         'output_exe': str(output_exe),
