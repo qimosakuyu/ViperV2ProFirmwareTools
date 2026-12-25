@@ -1,7 +1,7 @@
 {
   "schema": "stage9-v3-gap-1",
   "rc5_settings_c_sha256": "a396721c325abadcc7a7e1a94ac5c1fea8023090b06e4e8c1205151ac127b39a",
-  "stage7_index_sha256": "5037c4d5e458d204eef83fa3ae09c8a8c0fe8e1b28d239fd934de345dc6ee03c",
+  "stage7_index_sha256": "75c9b5793ab440fd413cad20912d454eaaf0a1300eccdf1d00403c308547243d",
   "physical_confirmation": false,
   "v3_physical_parity": false,
   "summary": {

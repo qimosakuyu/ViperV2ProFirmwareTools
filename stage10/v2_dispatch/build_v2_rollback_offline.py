@@ -34,6 +34,50 @@ def read_7bit_int(data: bytes, pos: int) -> tuple[int, int]:
         if not (b & 0x80):
             return val, pos
         shift += 7
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
+        if shift >= 35:
+            raise ValueError('Invalid 7-bit encoded integer')
 
 
 def parse_dotnet_resources(res_bytes: bytes) -> dict:
