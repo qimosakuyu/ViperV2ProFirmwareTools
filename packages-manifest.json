@@ -22,7 +22,7 @@
       "bytes": 4400776,
       "sha256": "d4316559a62de0ff29003c260e4b491e6657b0ae2f9ac57518952e54b38e4f30",
       "physical_flash_verified": false,
-      "notes": "Local unlocked candidate package with p[6]==0x0B guard (430B hook + 210B 16-slot RAM replay; not distributed in this repository)."
+      "notes": "Local unlocked candidate package with p[6]==0x0B guard (486B hook + 206B 16-slot RAM replay; not distributed in this repository)."
     },
     {
       "role": "rollback",
