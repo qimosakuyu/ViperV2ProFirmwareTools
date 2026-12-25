@@ -114,11 +114,6 @@ def load_stock() -> bytes:
     env_p = os.environ.get("V2PRO_STOCK")
     if env_p and Path(env_p).is_file():
         return bv.load_stock_dev2(Path(env_p))
-    default_exe = Path(
-        r"C:\Users\Administrator\Downloads\ViperV4Pro_00E600E5_FirmwareUpdater_v1.04.01等13项文件\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe"
-    )
-    if default_exe.is_file():
-        return bv.load_stock_dev2(default_exe)
     raise FileNotFoundError("Set V2PRO_STOCK to stock ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe")
 
 

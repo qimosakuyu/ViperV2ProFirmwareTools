@@ -78,7 +78,10 @@ def decode_ihex(entries: dict, prefix: str) -> bytes:
     mem = {}
     base = 0
     for _, line in items:
-        rec = bytes.fromhex(line.strip()[1:])
+        s = line.strip()
+        assert s.startswith(':'), f'Invalid Intel HEX prefix: {s[:20]}'
+        rec = bytes.fromhex(s[1:])
+        assert len(rec) >= 5 and len(rec) == 5 + rec[0] and (sum(rec) & 0xFF) == 0, f'Invalid Intel HEX record: {s[:20]}'
         addr = int.from_bytes(rec[1:3], 'big')
         kind = rec[3]
         payload = rec[4:-1]

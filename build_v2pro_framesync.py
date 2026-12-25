@@ -222,7 +222,10 @@ def decode_ihex(entries: dict[str, dict], prefix: str) -> bytes:
     chunks = {}
     cur = 0
     for _, line in items:
-        rec = bytes.fromhex(line.strip()[1:])
+        s = line.strip()
+        assert s.startswith(":"), f"Invalid Intel HEX prefix: {s[:20]}"
+        rec = bytes.fromhex(s[1:])
+        assert len(rec) >= 5 and len(rec) == 5 + rec[0] and (sum(rec) & 0xFF) == 0, f"Invalid Intel HEX record: {s[:20]}"
         n, addr, kind, payload = rec[0], int.from_bytes(rec[1:3], "big"), rec[3], rec[4:-1]
         if kind == 2: cur = int.from_bytes(payload, "big") << 4
         elif kind == 4: cur = int.from_bytes(payload, "big") << 16
@@ -237,11 +240,13 @@ def decode_ihex(entries: dict[str, dict], prefix: str) -> bytes:
 
 def load_stock_dev2(official_exe: Path) -> bytes:
     raw = official_exe.read_bytes()
+    assert hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626", "Official V2Pro EXE SHA-256 mismatch"
     zlen, = struct.unpack_from("<Q", raw, ZIP_LEN_OFFSET)
     zf = zipfile.ZipFile(io.BytesIO(raw[ZIP_START_OFFSET : ZIP_START_OFFSET + zlen]), "r")
     ents = parse_dotnet_resources(zf.read("DeviceUpdater.resources"))
     dev2 = decode_ihex(ents, "Dev2FWLine")
     assert len(dev2) == SIZE, f"Unexpected Dev2 size: {len(dev2):#x}"
+    assert hashlib.sha256(dev2).hexdigest().lower() == "640ac07964f9698f64c81281608d8c90eddff3b38c48238bf7ece73ed67c8acf", "Official V2Pro Dev2 SHA-256 mismatch"
     return dev2
 
 
@@ -747,6 +752,7 @@ def _calc_pe_checksum(data: bytes) -> int:
 def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, gate_ver: str) -> dict:
     assert official_exe.is_file() and official_exe.resolve() != output_exe.resolve()
     raw = official_exe.read_bytes()
+    assert hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626", "Official V2Pro EXE SHA-256 mismatch"
     orig_zip_len, = struct.unpack_from("<Q", raw, ZIP_LEN_OFFSET)
     old_zip = zipfile.ZipFile(io.BytesIO(raw[ZIP_START_OFFSET : ZIP_START_OFFSET + orig_zip_len]), "r")
     res_bytes = old_zip.read("DeviceUpdater.resources")
@@ -766,7 +772,10 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
         old_items = sorted((int(k[10:]), entries[k]) for k in entries if k.startswith("Dev2FWLine") and k[10:].isdigit())
         cur = 0
         for _, ent in old_items:
-            rec = bytes.fromhex(ent["val"].strip()[1:])
+            s = ent["val"].strip()
+            assert s.startswith(":"), f"Invalid Intel HEX prefix: {s[:20]}"
+            rec = bytes.fromhex(s[1:])
+            assert len(rec) >= 5 and len(rec) == 5 + rec[0] and (sum(rec) & 0xFF) == 0, f"Invalid Intel HEX record: {s[:20]}"
             n, addr, kind, payload = rec[0], int.from_bytes(rec[1:3], "big"), rec[3], rec[4:-1]
             if kind == 2: cur = int.from_bytes(payload, "big") << 4; continue
             if kind == 4: cur = int.from_bytes(payload, "big") << 16; continue
@@ -803,18 +812,27 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
     struct.pack_into("<I", final_exe, csum_off, _calc_pe_checksum(final_exe))
 
     output_exe.parent.mkdir(parents=True, exist_ok=True)
-    output_exe.write_bytes(final_exe)
-    rb = output_exe.read_bytes()
-    assert _calc_pe_checksum(rb) == struct.unpack_from("<I", rb, csum_off)[0]
-    rb_zlen, = struct.unpack_from("<Q", rb, ZIP_LEN_OFFSET)
-    rb_zip = zipfile.ZipFile(io.BytesIO(rb[ZIP_START_OFFSET : ZIP_START_OFFSET + rb_zlen]), "r")
-    assert rb_zip.testzip() is None
-    rb_ent = parse_dotnet_resources(rb_zip.read("DeviceUpdater.resources"))
-    assert rb_ent["DevFWVer2"]["val"] == gate_ver
-    assert decode_ihex(rb_ent, "Dev1FWLine") == off_dev1
-    rb_dev2 = decode_ihex(rb_ent, "Dev2FWLine")
-    expected_dev2 = off_dev2 if dev2_target is None else dev2_target
-    assert rb_dev2 == expected_dev2
+    tmp_out = output_exe.with_name(f".{output_exe.name}.{os.getpid()}.tmp")
+    try:
+        with open(tmp_out, "wb") as f:
+            f.write(final_exe)
+            f.flush()
+            os.fsync(f.fileno())
+        rb = tmp_out.read_bytes()
+        assert _calc_pe_checksum(rb) == struct.unpack_from("<I", rb, csum_off)[0]
+        rb_zlen, = struct.unpack_from("<Q", rb, ZIP_LEN_OFFSET)
+        rb_zip = zipfile.ZipFile(io.BytesIO(rb[ZIP_START_OFFSET : ZIP_START_OFFSET + rb_zlen]), "r")
+        assert rb_zip.testzip() is None
+        rb_ent = parse_dotnet_resources(rb_zip.read("DeviceUpdater.resources"))
+        assert rb_ent["DevFWVer2"]["val"] == gate_ver
+        assert decode_ihex(rb_ent, "Dev1FWLine") == off_dev1
+        rb_dev2 = decode_ihex(rb_ent, "Dev2FWLine")
+        expected_dev2 = off_dev2 if dev2_target is None else dev2_target
+        assert rb_dev2 == expected_dev2
+        tmp_out.replace(output_exe)
+    finally:
+        if tmp_out.exists():
+            tmp_out.unlink()
     return {
         "path": str(output_exe), "size": len(rb),
         "sha256": hashlib.sha256(rb).hexdigest(),

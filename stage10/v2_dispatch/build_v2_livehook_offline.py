@@ -3,7 +3,7 @@ Mirrors the V3 Pro v1.16.00 r4 packaging flow:
   - Reads an unmodified stock ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe
   - Losslessly compacts all 4 stock mode tables (M0..M3) via compact.pack('v2', ...)
     so M0 cave 0x2D7D8 (490 B) and M1 cave 0x2DA90 (492 B) are genuine zero-filled caves
-  - Installs verified hook_0b86.thumb (484/490 B) at 0x2D7D8 and replay_v2.thumb (210/492 B) at 0x2DA90
+  - Installs verified hook_0b86.thumb (484/490 B) at 0x2D7D8 and replay_v2.thumb (206/492 B) at 0x2DA90
   - Patches 0x36D30 (BL 0x2D7D8), 0x391A8 (B.W 0x2DA90), and bumps DevFWVer2 (2.01.01 -> 2.99.00)
   - Strips Authenticode cert table, updates SFX ZIP length, recomputes PE CheckSum
   - Re-reads and verifies ZIP CRC, DevFWVer2, Dev1 integrity, and Dev2 patched image exact match
@@ -53,7 +53,7 @@ from test_v2_dispatch import (
 from v2.engine import BASE, SIZE
 
 EXPECTED_HOOK_SHA256 = '0ff1db3202af2a0202ce454131f02680a19227ec948a06fda6c8d3e6e6ed56b3'
-EXPECTED_REPLAY_SHA256 = '274817ea8afa5573a231e6b429b406ea682479b41ad24714e691c30604b906d9'
+EXPECTED_REPLAY_SHA256 = '1402bc35888a9e3b96675e549e83a88d1946e4593232d36c66d7ee52d164500e'
 UPGRADE_GATE_VER = '2.99.00'
 
 
@@ -92,7 +92,10 @@ def patch_dotnet_resources_ihex_in_place(res_bytes: bytes, base_va: int, dev2_pa
     patched_lines = 0
     for _, ent in old_items:
         line = ent['val']
-        rec = bytes.fromhex(line.strip()[1:])
+        s = line.strip()
+        require(s.startswith(':'), f'Invalid Intel HEX prefix: {s[:20]}')
+        rec = bytes.fromhex(s[1:])
+        require(len(rec) >= 5 and len(rec) == 5 + rec[0] and (sum(rec) & 0xFF) == 0, f'Invalid Intel HEX record: {s[:20]}')
         n, addr, kind, payload = rec[0], int.from_bytes(rec[1:3], 'big'), rec[3], rec[4:-1]
         if kind == 2:
             cur_base = int.from_bytes(payload, 'big') << 4
