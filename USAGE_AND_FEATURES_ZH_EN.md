@@ -12,11 +12,11 @@
 ## 2. 功能详解（真实寄存器 + 全部档位 + 大白话手感 / Detailed Features）
 
 ### 2.1 本仓库实际固件能力与 RAM 自动重放（毒蝰 V2 Pro · 00A5/00A6 · PAW3950 · v2.99.00）
-- **实际能力**: 0B:86 实时 SPI 读写（op=1/2/3/4）+ RAM 16 槽模式切换自动重放，通过 RazerConfig 完整解锁 PAW3950 的 8 项底层传感器高级功能（不含硬件帧同步与 Flash 掉电持久化）。
+- **实际能力**: 0B:86 实时 SPI 读写（op=1/2/3/4）+ RAM 16 槽模式切换自动重放，通过 RazerConfig 完整解锁 PAW3950 的 8 项底层传感器高级功能（基础 0B:86 解锁包不含硬件帧同步；如需硬件帧同步请使用同仓库 build_v2pro_framesync.py 离线合成，均未做真机实测）。
 - **配套驱动**: RazerConfig v1.0.7+（`DEV_SPI_ALLOW` 完整支持）。
 - **专业术语说明**: 通过离线二进制差分与 Thumb/ARM 机器码注入，在 MCU 的 HID 报告分派路径拦截 `0B:86` 私有子命令（op=1 写入并记入 RAM 槽位、op=2 读取、op=3 清空重放表、op=4 查询槽位数），并在传感器模式切换/初始化后按表自动重放（最多 16 槽）。配套回滚包恢复 100% 雷蛇原厂固件。
 - **大白话解释（断电边界）**: 刷完解锁固件后，鼠标开机默认仍是原厂手感，安全无副作用；你在 RazerConfig 里改好的全部传感器高级设置（最多记住 16 条）会缓存在鼠标内存（RAM）中，切换 DPI、切换回报率或传感器换挡都不会冲掉。但因为没有写入 Flash，**鼠标底部开关彻底关机、没电重启或拔线彻底断电后会恢复原厂默认**，下次打开 RazerConfig 点一下配置档就能一键写回。
-- **English**: Adds a safe `0B:86` live SPI bridge (op=1/2/3/4) plus a 16-slot RAM replay table so your RazerConfig tweaks survive DPI/mode changes. Because settings live in RAM (not Flash), a full power cycle resets the sensor to defaults; re-apply your profile in RazerConfig in one click. Does not include Viper V3 Pro hardware Frame Sync.
+- **English**: Adds a safe `0B:86` live SPI bridge (op=1/2/3/4) plus a 16-slot RAM replay table so your RazerConfig tweaks survive DPI/mode changes. Because settings live in RAM (not Flash), a full power cycle resets the sensor to defaults; re-apply your profile in RazerConfig in one click. Baseline 0B:86 package omits hardware Frame Sync (use build_v2pro_framesync.py in this repo for the offline-verified Frame Sync variant; no physical flash test).
 
 ### 2.2 传感器扫描帧率预设 / PAW3950 Sensor FPS Presets（`07:42` + `06:53` + `06:62`，共 8 档）
 - **全部可选档位**: 在 RazerConfig 中通过 0B:86 可实时切换 PAW3950 全部 8 个帧率预设档位：

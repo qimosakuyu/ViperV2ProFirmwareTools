@@ -4,7 +4,7 @@
     "wired": "00A5",
     "wireless": "00A6"
   },
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-26",
   "distributed_binaries": false,
   "physical_flash_verified": false,
   "policy": "Zero proprietary vendor firmware redistribution; checksums and clean-room tooling only.",
