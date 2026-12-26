@@ -22,6 +22,8 @@
 
 ### 离线构建与测试命令
 
+- **帧同步版前置工具**：Python 3.10+、`arm-none-eabi-gcc`（已加入 `PATH`，或通过环境变量 `ARM_GCC_DIR` / `ARM_NONE_EABI_GCC` 指定）及 `unicorn`（`pip install unicorn`）。
+
 ```powershell
 # 1. 运行离线闭环测试
 python test_v2pro_framesync.py
@@ -75,7 +77,7 @@ python build_v2pro_framesync.py --official "path\to\ViperV2Pro_00A600A5_Firmware
 
 ## 离线复现与校验（3 步本地合成） / 3-Step Offline Build
 
-- **前置环境**：Windows + Python 3.10+。
+- **前置环境**：Windows + Python 3.10+ + `zig`（用于从 C 源码编译 `0B:86`/回放 Thumb 载荷及运行 `stage10` 仿真，已加入 `PATH` 或通过环境变量 `ZIG_EXE` 指定）+ `unicorn`（`pip install unicorn`，离线仿真/测试必需）；如需构建上方鼠标端帧同步版，还需安装 `arm-none-eabi-gcc`（加入 `PATH` 或设 `ARM_GCC_DIR` / `ARM_NONE_EABI_GCC`）。
 - **步骤 1（自备官方原版）**：前往[雷蛇官方支持页](https://mysupport.razer.com)搜索并下载 `ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe`。
 - **步骤 2（本地合成解锁包与回滚包）**：
 ```powershell
