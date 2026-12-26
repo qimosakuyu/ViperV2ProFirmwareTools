@@ -66,7 +66,7 @@ ELF_SLOTS = {
     ".text.main": (0x0002D730, 2816),
     ".text.init": (0x0002CB8C, 704),
     ".text.vec":  (0x00026100, 256),
-    ".text.d1":   (0x00037508, 162),
+    ".text.d1":   (0x0003750C, 158),
     ".text.d2":   (0x00034228, 156),
     ".text.d3":   (0x00039768, 56),
     ".text.d4":   (0x00039878, 46),
@@ -240,13 +240,15 @@ def decode_ihex(entries: dict[str, dict], prefix: str) -> bytes:
 
 def load_stock_dev2(official_exe: Path) -> bytes:
     raw = official_exe.read_bytes()
-    assert hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626", "Official V2Pro EXE SHA-256 mismatch"
+    if not (hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626"):
+        raise RuntimeError("Official V2Pro EXE SHA-256 mismatch")
     zlen, = struct.unpack_from("<Q", raw, ZIP_LEN_OFFSET)
     zf = zipfile.ZipFile(io.BytesIO(raw[ZIP_START_OFFSET : ZIP_START_OFFSET + zlen]), "r")
     ents = parse_dotnet_resources(zf.read("DeviceUpdater.resources"))
     dev2 = decode_ihex(ents, "Dev2FWLine")
     assert len(dev2) == SIZE, f"Unexpected Dev2 size: {len(dev2):#x}"
-    assert hashlib.sha256(dev2).hexdigest().lower() == "640ac07964f9698f64c81281608d8c90eddff3b38c48238bf7ece73ed67c8acf", "Official V2Pro Dev2 SHA-256 mismatch"
+    if not (hashlib.sha256(dev2).hexdigest().lower() == "640ac07964f9698f64c81281608d8c90eddff3b38c48238bf7ece73ed67c8acf"):
+        raise RuntimeError("Official V2Pro Dev2 SHA-256 mismatch")
     return dev2
 
 
@@ -463,9 +465,12 @@ def _build_loop_d1(tbl_d1_va: int, table_exec_va: int) -> bytes:
     code += struct.pack("<H", 0xBC06)                      # 374FA: pop {r1, r2}
     code += struct.pack("<HH", 0xE8BD, 0x43F8)             # 374FC: pop.w {r3..r8, sb, lr}
     code += struct.pack("<H", 0x2040)                      # 37500: movs r0, #0x40
-    code += encode_bw(base + len(code), STOCK_SPI_WRITE)   # 37502: b.w SPI_WRITE
-    code += struct.pack("<H", 0xBF00)                      # 37506: nop
-    assert len(code) == 34 and base + len(code) == 0x00037508
+    code += encode_b16(base + len(code), 0x00037506)       # 37502: b 37506 (skip stock 0x37504 trampoline!)
+    code += encode_b16(base + len(code), 0x00037632)       # 37504: b 37632 (PRESERVED stock 0xFE:0xB8 trampoline!)
+    code += encode_bw(base + len(code), STOCK_SPI_WRITE)   # 37506: b.w SPI_WRITE
+    code += struct.pack("<H", 0xBF00)                      # 3750A: nop (4-byte align SLOT_D1 @ 0x3750C)
+    if not (len(code) == 38 and base + len(code) == 0x0003750C):
+        raise RuntimeError(f"Unexpected D1 stub size: {len(code)}")
     return bytes(code)
 
 
@@ -750,9 +755,11 @@ def _calc_pe_checksum(data: bytes) -> int:
 
 
 def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, gate_ver: str) -> dict:
-    assert official_exe.is_file() and official_exe.resolve() != output_exe.resolve()
+    if not (official_exe.is_file() and official_exe.resolve() != output_exe.resolve()):
+        raise RuntimeError('Input SHA-256 verification failed')
     raw = official_exe.read_bytes()
-    assert hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626", "Official V2Pro EXE SHA-256 mismatch"
+    if not (hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626"):
+        raise RuntimeError("Official V2Pro EXE SHA-256 mismatch")
     orig_zip_len, = struct.unpack_from("<Q", raw, ZIP_LEN_OFFSET)
     old_zip = zipfile.ZipFile(io.BytesIO(raw[ZIP_START_OFFSET : ZIP_START_OFFSET + orig_zip_len]), "r")
     res_bytes = old_zip.read("DeviceUpdater.resources")

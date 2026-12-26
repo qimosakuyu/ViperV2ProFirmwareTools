@@ -3,7 +3,7 @@
  *   SLOT_MAIN : 0x0002D730..0x0002E230 (2,816 B) — M0..M3 + unused common tail lossless compressed cave
  *   SLOT_INIT : 0x0002CB8C..0x0002CE4C (  704 B) — Init table lossless compressed cave (12B stub + 808B blob @ 0x2C858..0x2CB8C)
  *   SLOT_VEC  : 0x00026100..0x00026200 (  256 B) — Post-vector-table zero gap (after IRQ47 SPIM3)
- *   SLOT_D1   : 0x00037508..0x000375AA (  162 B) — 0x374E6..0x375AA duplicate 11-write SPI block cave
+ *   SLOT_D1   : 0x0003750C..0x000375AA (  158 B) — 0x374E6..0x375AA duplicate 11-write SPI block cave
  *   SLOT_D2   : 0x00034228..0x000342C4 (  156 B) — 0x341DE..0x342C4 17-pin GPIO init loop cave
  *   SLOT_D3   : 0x00039768..0x000397A0 (   56 B) — 0x39740..0x397A0 8-IRQ disable+clear loop cave
  *   SLOT_D4   : 0x00039878..0x000398A6 (   46 B) — 0x39852..0x398A6 7-IRQ enable loop cave
@@ -16,7 +16,7 @@ MEMORY
     SLOT_MAIN (rx) : ORIGIN = 0x0002D730, LENGTH = 2816
     SLOT_INIT (rx) : ORIGIN = 0x0002CB8C, LENGTH = 704
     SLOT_VEC  (rx) : ORIGIN = 0x00026100, LENGTH = 256
-    SLOT_D1   (rx) : ORIGIN = 0x00037508, LENGTH = 162
+    SLOT_D1   (rx) : ORIGIN = 0x0003750C, LENGTH = 158
     SLOT_D2   (rx) : ORIGIN = 0x00034228, LENGTH = 156
     SLOT_D3   (rx) : ORIGIN = 0x00039768, LENGTH = 56
     SLOT_D4   (rx) : ORIGIN = 0x00039878, LENGTH = 46

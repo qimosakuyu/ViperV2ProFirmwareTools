@@ -44,7 +44,7 @@ from unicorn import UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_MODE_MCLASS
 from unicorn.arm_const import (
     UC_ARM_REG_LR,
     UC_ARM_REG_PC,
-    UC_ARM_REG_R0,
+    UC_ARM_REG_R0, UC_ARM_REG_R2,
     UC_ARM_REG_R1,
     UC_ARM_REG_R2,
     UC_ARM_REG_R4,
@@ -751,6 +751,20 @@ def run_all() -> None:
         assert patched[va - bv.BASE : va - bv.BASE + 2] == b"\x04\x21"
         assert patched_8dbm[va - bv.BASE : va - bv.BASE + 2] == b"\x08\x21"
     ok("T27 Optional +8 dBm RADIO->TXPOWER (--txpower8)", "verified +4 dBm default & +8 dBm opt-in")
+
+    # T28 (P0-01 L3-seal regression): Stock 0xFE:0xB8 trampoline @ 0x37504 MUST remain intact (-> 0x37632)
+    h28 = FrameSyncHarness(patched, meta)
+    trace28 = []
+    def _hook28(uc, addr, sz, _):
+        trace28.append(addr)
+        if addr == 0x00037632:
+            uc.emu_stop()
+    hh_id = h28.uc.hook_add(UC_HOOK_CODE, _hook28)
+    h28.uc.reg_write(UC_ARM_REG_R2, 0xB8)
+    h28.uc.emu_start(0x00037404 | 1, 0x00037640, count=20)
+    h28.uc.hook_del(hh_id)
+    assert trace28 == [0x37404, 0x37406, 0x37504, 0x37632], f"T28 trampoline broken: {[hex(x) for x in trace28]}"
+    ok("T28 P0-01 0xFE:0xB8 trampoline @ 0x37504", "verified 0x37404 -> 0x37504 -> 0x37632 intact")
 
     print(f"\nALL {passed}/{passed} V2PRO FRAMESYNC TESTS PASSED")
 
