@@ -4,7 +4,7 @@
     "wired": "00A5",
     "wireless": "00A6"
   },
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-30",
   "distributed_binaries": false,
   "physical_flash_verified": false,
   "policy": "Zero proprietary vendor firmware redistribution; checksums and clean-room tooling only.",
@@ -31,7 +31,28 @@
       "bytes": 4401332,
       "sha256": "cc38e2d2ffc28a0da63f233f2e9535e157d2562d59b2ea50c71e928c48585883",
       "physical_flash_verified": false,
-      "notes": "Local official-stock rollback package; SHA-256 matches previous ViperV2Pro_Official_Stock_v2.01.01_Rollback_OfflineCandidate.exe."
+      "notes": "Local official-stock rollback package; SHA-256 matches previous ViperV2Pro_Official_Stock_v2.01.01_Rollback_OfflineCandidate.exe.",
+      "evidence": "reference-match"
+    },
+    {
+      "name": "ViperV2Pro_00A600A5_FrameSync_MaxRF8dBm_v2.99.00.exe",
+      "role": "unlock",
+      "version": "v2.99.00",
+      "physical_flash_verified": false,
+      "notes": "Offline variant, not redistributed. No hardware validation.",
+      "bytes": 4402966,
+      "sha256": "64b0a37d70239e90a9286720f3ae13ecd85c4d3ff75b0c4f9971b358796307c1",
+      "evidence": "double-build"
+    },
+    {
+      "name": "ViperV2Pro_00A600A5_FrameSync_v2.99.00.exe",
+      "role": "unlock",
+      "version": "v2.99.00",
+      "physical_flash_verified": false,
+      "notes": "Offline variant, not redistributed. No hardware validation.",
+      "bytes": 4402961,
+      "sha256": "9a5cfa85c89cc0862faa4371730a68e2accbf50bd52194db3214fc010075309c",
+      "evidence": "double-build"
     }
   ]
 }

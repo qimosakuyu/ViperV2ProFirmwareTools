@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "model": "ViperV2Pro",
+  "snapshot": "2026-12-30",
+  "physical_flash_verified": false,
+  "distributed_binaries": false,
+  "files": [
+    {
+      "name": "ViperV2Pro_00A600A5_FrameSync_MaxRF8dBm_v2.99.00.exe",
+      "bytes": 4402966,
+      "sha256": "64b0a37d70239e90a9286720f3ae13ecd85c4d3ff75b0c4f9971b358796307c1",
+      "evidence": "double-build"
+    },
+    {
+      "name": "ViperV2Pro_00A600A5_FrameSync_v2.99.00.exe",
+      "bytes": 4402961,
+      "sha256": "9a5cfa85c89cc0862faa4371730a68e2accbf50bd52194db3214fc010075309c",
+      "evidence": "double-build"
+    },
+    {
+      "name": "ViperV2Pro_00A600A5_Rollback_v2.01.01.exe",
+      "bytes": 4401332,
+      "sha256": "cc38e2d2ffc28a0da63f233f2e9535e157d2562d59b2ea50c71e928c48585883",
+      "evidence": "reference-match"
+    }
+  ],
+  "builder": "build_v2pro_framesync.py",
+  "builder_sha256": "df8eaf1df759ee93e7acfd7c7f977b14506f878ebc4fda760acf10d9465a30ea",
+  "stock_input": {
+    "name": "ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe",
+    "sha256": "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626"
+  },
+  "builder_line_endings": "LF"
+}
