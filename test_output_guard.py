@@ -77,6 +77,11 @@ def main() -> None:
         cleanup_owned_temp(gone, gone_identity)
 
 
+    readme = Path(__file__).with_name("README.md").read_text(encoding="utf-8")
+    assert "不要运行候选 EXE" in readme
+    assert "Do not run them" in readme
+    assert "刷写前务必关闭 Synapse" not in readme
+    assert "刷前四项自检" not in readme
     print("PASS ownership-safe temp creation, collision preservation, replacement refusal, and cleanup")
 
 
