@@ -38,6 +38,7 @@ from __future__ import annotations
 import os
 import struct
 import sys
+import tempfile
 from pathlib import Path
 
 from unicorn import UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_MODE_MCLASS, UC_MODE_THUMB, Uc
@@ -468,7 +469,22 @@ class FrameSyncHarness:
         return raw[0], raw[1], raw[2], raw[3]
 
 
+def test_output_path_is_never_overwritten() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        output = Path(td) / "existing.exe"
+        sentinel = b"preserve-this-existing-artifact"
+        output.write_bytes(sentinel)
+        try:
+            bv.build_sfx(Path(td) / "missing-official.exe", output, None, "2.99.00")
+        except FileExistsError:
+            pass
+        else:
+            raise AssertionError("build_sfx must refuse an existing output path")
+        assert output.read_bytes() == sentinel, "existing output was modified"
+
+
 def run_all() -> None:
+    test_output_path_is_never_overwritten()
     stock = load_stock()
     patched, meta = bv.build_framesync_image(stock)
     assert len(patched) == bv.SIZE

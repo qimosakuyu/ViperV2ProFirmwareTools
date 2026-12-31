@@ -16,6 +16,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT / 'stage3'), str(ROOT)]
 
+from output_guard import create_owned_temp, cleanup_owned_temp
+
 from tables import require
 
 OFFICIAL_EXE_SHA256 = '7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626'
@@ -148,9 +150,12 @@ def repack_and_verify_sfx(
     csum_off = pe_off + 24 + 64
     struct.pack_into('<I', final_exe, csum_off, calc_pe_checksum(final_exe))
 
-    tmp_out = output_exe.with_name(f'.{output_exe.name}.{os.getpid()}.tmp')
+    tmp_out, tmp_stream, tmp_identity = create_owned_temp(output_exe)
     try:
-        tmp_out.write_bytes(final_exe)
+        with tmp_stream as tmp_file:
+            tmp_file.write(final_exe)
+            tmp_file.flush()
+            os.fsync(tmp_file.fileno())
         rb = tmp_out.read_bytes()
         require(calc_pe_checksum(rb) == struct.unpack_from('<I', rb, csum_off)[0], 'PE CheckSum mismatch')
         require(struct.unpack_from('<II', rb, dd_off + 32) == (0, 0), 'Authenticode cert table not zeroed')
@@ -163,11 +168,14 @@ def repack_and_verify_sfx(
         require(decode_ihex(rb_entries, 'Dev1FWLine') == expected_dev1, 'Dev1 altered!')
         rb_dev2 = decode_ihex(rb_entries, 'Dev2FWLine')
         require(rb_dev2 == expected_dev2, 'Dev2 altered!' if expected_ver == '2.99.00' else 'Dev2 patched image mismatch!')
-        tmp_out.replace(output_exe)
+        if force:
+            os.replace(tmp_out, output_exe)
+        else:
+            # Atomic no-overwrite publication closes the preflight race.
+            os.link(tmp_out, output_exe)
         return rb, rb_dev2
     finally:
-        if tmp_out.exists():
-            tmp_out.unlink()
+        cleanup_owned_temp(tmp_out, tmp_identity)
 
 
 def build_v2_rollback(official_exe: Path, output_exe: Path, force: bool = False) -> dict:

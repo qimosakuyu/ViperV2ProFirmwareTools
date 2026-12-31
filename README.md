@@ -10,7 +10,9 @@
 
 
 > [!CAUTION]
-> **刷写安全红线 / Flashing Safety Redline**：刷写前务必关闭 Synapse 与所有鼠标驱动，并用有线直连主板 USB 接口——**严禁点击左侧「接收器 / Dongle」页签更新，仅允许点击右侧「鼠标 / Mouse」页签更新**（本仓库仅修改鼠标本体固件，误刷接收器极易导致无线接收器变砖）。进度到达 100% 后直接关闭更新器即可。
+> **仅限离线验证 / Offline validation only**：本仓库没有独立真机刷写、功能读回、断电、无线稳定性或官方恢复验收证据。生成的 Unlock/Rollback EXE 均为离线研究候选，不是经验证的设备更新器。**不要运行候选 EXE，不要连接设备进行刷写、降级或恢复，也不要执行 USB/HID 写操作。**
+>
+> No independent physical-device flashing, readback, power-cycle, wireless-stability, or official-recovery validation is available. Generated Unlock/Rollback executables are offline research candidates, not validated device updaters. **Do not run them or use them to flash, downgrade, or recover a device.**
 
 > **下载前必看 / Before Downloading**：本仓库遵守零厂商专有分发原则，**Releases 中只放 SHA-256 校验文件，不提供现成 EXE**。请先从[雷蛇官方支持页](https://mysupport.razer.com)下载对应型号的原版升级器，再按下方命令在自己电脑上离线合成解锁包与回滚包。
 
@@ -24,13 +26,13 @@
 
 相关仓库：[毒蝰 V3 Pro（ViperV3ProFirmwareTools）](https://github.com/qimosakuyu/ViperV3ProFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
 
-## 鼠标端闭环帧同步与新增解放功能
+## 离线帧同步与传感器功能寄存器候选
 
-> **重要原理说明（不误导）**：本工具**只修改鼠标端固件，完全不改动无线接收器固件**。它不是接收器发硬触发信号的双端硬件帧同步，而是鼠标端单端闭环锁相——由鼠标自己捕获传感器出帧节奏，以接收器已建立的无线时隙为基准微调出帧时间，尽量把采样对齐到无线读取之前。冷启动默认关闭，可在配套驱动里随时开关，不开时与原厂完全一致。
+> **离线证据边界**：下列内容描述源码中的候选寄存器映射与设计意图，不代表实体设备已接受或功能已生效。帧同步、DPI/回报率切换后的配置状态、断电行为、实际 FPS、延迟、功耗、续航、射频性能和恢复能力均未完成独立真机验收。
 
-- **真实版本号同步更新**：刷完 100% 重启后，系统与升级器直接识别为新版本并完成升级流程，不再卡在“继续更新”，也不会和原版混淆；需要还原时直接刷生成的回滚包即可退回官方原厂。
-- **可选满血无线发射功率**：原厂接收器已是满功率，鼠标端为了省电被压低了一档。构建时加上 `--txpower8` 参数可将鼠标端也拉满到最高发射功率，在路由器或 Wi-Fi 干扰密集环境下跑高回报率更稳、更少丢包（不加参数默认维持原厂省电功率）。
-- **验证状态**：离线仿真与固件回读全部通过；实机刷写与长期稳态**未验证**。
+- **版本字段候选修改**：离线构建脚本可调整候选更新包中的版本字段；设备识别、升级器流程、刷写完成状态及官方恢复效果均未完成真机验证。不得将生成的回滚候选描述为可直接刷回原厂。
+- **可选发射功率参数（`--txpower8`）**：离线补丁候选包含对应寄存器/常量调整；实际射频输出、法规符合性、丢包率、温升、功耗和续航均未测量，不承诺抗干扰改善。
+- **验证状态**：仅有离线分析、构建与模拟证据；实体设备刷写、功能读回、无线性能、断电保持和恢复路径均为 NOT VERIFIED。
 
 ### 离线构建与测试命令
 
@@ -40,21 +42,21 @@
 # 1. 运行离线闭环测试
 python test_v2pro_framesync.py
 
-# 2. 离线合成解锁包与回滚包（严格只读官方原版更新器；加 --txpower8 开启满血无线功率）
+# 2. 离线合成解锁包与回滚包（严格只读官方原版更新器；可选生成包含 txpower8 候选寄存器值的离线产物；不代表实体射频输出）
 python build_v2pro_framesync.py --official "path\to\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe" --out-dir out --txpower8
 ```
 
 ## 核心解锁功能速览
 
-配合轻量驱动 [RazerConfig](https://github.com/qimosakuyu/RazerConfig)，完整解锁毒蝰 V2 Pro 传感器全部 8 项底层控制（切换 DPI 或回报率不掉配置，彻底断电后恢复原厂默认，重开驱动一键写回）：
+源码与离线寄存器映射显示该候选与轻量驱动 [RazerConfig](https://github.com/qimosakuyu/RazerConfig) 存在协议对接设计；不证明驱动可在实体设备上控制上述功能。
 
-- **传感器扫描帧率 8 档**：覆盖原厂自适应、13,000 FPS 低压稳态、20,000 FPS 竞技高频及无滤波高频档。
-- **硬件移动同步（Motion Sync）**：随时开关；开启跟枪更平滑均匀，关闭延迟最低。
-- **禁用静态自动降频**：禁止慢速微调时传感器悄悄换挡降频，快慢甩枪手感完全一致。
-- **落地响应 4 档**：调节抬鼠落回垫子瞬间的跟手速度，低敏频繁抬鼠更干脆。
-- **静止死区 3 档**：打 FPS 推荐全关，极细微架枪拉枪不发涩。
-- **高 DPI 平滑 4 档**：中低 DPI 推荐全关追求原生手感，高 DPI 可按需开轻度或中度。
-- **直线修正与禁用传感器休眠**：支持实时开关；禁用休眠架枪零唤醒延迟，代价是无线续航缩短。
+- **传感器扫描帧率预设（8 组候选值）**：源码包含原厂/自定义寄存器值；实体设备是否接受、实际扫描帧率和功耗变化均未测量。
+- **移动同步（Motion Sync）候选位**：源码包含开关位读改写逻辑；同步是否实际生效、延迟和轨迹变化均未测量。
+- **动态降频控制候选位**：源码包含对应寄存器位操作；设备是否按预期改变采样行为及手感尚未验证。
+- **落地响应 4 组候选值**：数值名称是离线参数标签，不代表实测恢复时间或实际跟踪表现。
+- **静止死区 3 组候选值**：实际过滤阈值、漂移抑制和微动响应未测量。
+- **高 DPI 平滑 4 组候选值**：滤波效果、延迟和不同 DPI 下的表现未测量。
+- **直线修正与传感器休眠候选位**：实际轨迹修正、唤醒延迟、功耗及续航变化均未完成真机验证。
 
 完整中英功能说明、每项开/关对比与 3 步离线构建步骤，请查看 [USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)。
 
@@ -146,15 +148,16 @@ This project respects third-party intellectual property rights. If any rights ho
 - 完整功能开/关对比、专业术语说明、大白话解读及中英使用步骤，请查看：[USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)
 - Full Chinese/English feature breakdown (ON vs OFF, technical + plain language) and step-by-step usage guide: [USAGE_AND_FEATURES_ZH_EN.md](./USAGE_AND_FEATURES_ZH_EN.md)
 
-## 刷完怎么用 & 新手避坑 / Quick FAQ After Flashing
+## 验证状态与使用边界 / Verification Status & Usage Boundary
 
-1. **怎么确认刷成功了？** 打开配套驱动（[RazerConfig](https://github.com/qimosakuyu/RazerConfig)；毒蝰 V4 Pro 用 [ViperV4ProConfig](https://github.com/qimosakuyu/ViperV4ProConfig)）点击**刷新**，原本灰色的「高级传感器」底层选项亮起并可正常读回，即表示固件钩子已生效。
-2. **刷完还能开雷云（Razer Synapse）吗？** 刷机过程与用开源驱动调参时**必须完全退出雷云**，避免雷云后台抢占 HID 接口或把刚写好的寄存器覆盖回原厂值。
-3. **风险底线**：离线仿真与字节校验通过**不等于真机实测通过**，请务必同时生成并保留官方回滚包，切勿拿唯一主力鼠标盲刷未经真机验证的实验固件。
+- **当前状态**：本仓库目前只有离线分析、构建、仿真与文件校验证据；尚未完成对应型号的真机刷写、功能读回、断电保持、唤醒稳定性及官方恢复验收（如适用）。因此，当前不能宣称固件钩子已在实体设备生效，也不能承诺修改包或回滚包可被设备接受。
+- **如何判定真机生效**：必须在精确型号、硬件版本、连接方式和固件版本均匹配的实体设备上完成刷写与读回验证，并保存原始日志和设备状态证据。仅凭驱动界面选项亮起、离线仿真或文件哈希一致，均不足以证明固件已生效。
+- **雷云（Razer Synapse）兼容性**：当前没有足够的真机证据确认与雷云同时运行或切换时的行为；不要把未经验证的经验描述当作兼容性保证。
+- **风险底线**：在真机刷写、异常恢复与官方回退路径完成独立验证前，不建议在唯一主力设备上尝试本仓库的实验候选。离线生成回退候选不等于设备一定接受降级。
 
 <!-- LEGAL-NOTICE:START -->
 ## 安全红线与免责声明 / Safety Redline & Disclaimer
-- **刷前四项自检**：① 核对精确型号与 USB PID（严禁跨型号混刷）；② 校验文件 SHA-256；③ 备好原厂回滚包；④ 知晓刷写可能导致保修失效或设备变砖，风险自担。
+- **当前停止点 / Stop point**：只允许进行源码阅读、离线分析、候选文件校验和模拟测试。不要运行候选 EXE，不要执行刷写、降级、恢复或 USB/HID 写入；相关设备行为均为 `NOT VERIFIED`。
 - **非官方与零原厂二进制 / Non-Affiliation & No Binaries**：独立社区研究项目，与 Razer Inc. 及 PixArt Imaging 无隶属关系，不含亦不分发任何受版权保护的原厂固件镜像；依据本仓 [LICENSE](LICENSE)（非商用许可）按原样（AS-IS）提供，反作弊与赛事合规由用户自负。
 - **免费防骗 / Free & Anti-Scam**：完整源码与脚本均在 GitHub 免费获取，严禁商用与二手平台付费倒卖；作者不提供付费售后，请警惕二次打包篡改。
 - **权利人通道与完整条款 / Contact & Full Terms**：权利人如有异议请通过 [GitHub Issues](https://github.com/qimosakuyu/ViperV2ProFirmwareTools/issues) 联系核实处理；完整条款见 [DISCLAIMER.md](https://github.com/qimosakuyu/qimosakuyu/blob/main/DISCLAIMER.md)。

@@ -19,6 +19,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+from output_guard import create_owned_temp, cleanup_owned_temp
 
 from unicorn import UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_THUMB, Uc
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_SP
@@ -790,8 +791,12 @@ def _calc_pe_checksum(data: bytes) -> int:
 
 
 def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, gate_ver: str) -> dict:
-    if not (official_exe.is_file() and official_exe.resolve() != output_exe.resolve()):
-        raise RuntimeError('Input SHA-256 verification failed')
+    if output_exe.exists():
+        raise FileExistsError(f"Output already exists; choose a new path to preserve the existing artifact: {output_exe}")
+    if not official_exe.is_file():
+        raise RuntimeError(f"Official input not found: {official_exe}")
+    if official_exe.resolve() == output_exe.resolve():
+        raise ValueError(f"Output path must not be the same file as official input: {output_exe}")
     raw = official_exe.read_bytes()
     if not (hashlib.sha256(raw).hexdigest().lower() == "7960d9ea4ff60f59de92c632bd86a92aee5714c908bf75361323eb07f2467626"):
         raise RuntimeError("Official V2Pro EXE SHA-256 mismatch")
@@ -854,9 +859,9 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
     struct.pack_into("<I", final_exe, csum_off, _calc_pe_checksum(final_exe))
 
     output_exe.parent.mkdir(parents=True, exist_ok=True)
-    tmp_out = output_exe.with_name(f".{output_exe.name}.{os.getpid()}.tmp")
+    tmp_out, tmp_stream, tmp_identity = create_owned_temp(output_exe)
     try:
-        with open(tmp_out, "wb") as f:
+        with tmp_stream as f:
             f.write(final_exe)
             f.flush()
             os.fsync(f.fileno())
@@ -871,10 +876,11 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
         rb_dev2 = decode_ihex(rb_ent, "Dev2FWLine")
         expected_dev2 = off_dev2 if dev2_target is None else dev2_target
         assert rb_dev2 == expected_dev2
-        tmp_out.replace(output_exe)
+        # Atomically install without replacing an existing candidate (same-directory hard link).
+        os.link(tmp_out, output_exe)
+        tmp_out.unlink()
     finally:
-        if tmp_out.exists():
-            tmp_out.unlink()
+        cleanup_owned_temp(tmp_out, tmp_identity)
     return {
         "path": str(output_exe), "size": len(rb),
         "sha256": hashlib.sha256(rb).hexdigest(),
