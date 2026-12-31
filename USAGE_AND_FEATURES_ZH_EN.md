@@ -13,89 +13,89 @@
 - **配套仓库 / Companion Repo**: https://github.com/qimosakuyu/RazerConfig
 - **开源协议 / License**: 自定义非商用与实质二次开发协议（可自用/改 UI/优化底层，严禁商用与原样搬运换皮，详见 LICENSE） / Non-Commercial & Substantive Derivative License (see LICENSE)
 
-## 2. 功能详解（真实寄存器 + 全部档位 + 大白话手感 / Detailed Features）
+## 2. 功能详解（离线寄存器映射与候选参数 / Offline Register Mapping & Candidate Settings）
 
-### 2.1 本仓库实际固件能力与 RAM 自动重放（毒蝰 V2 Pro · 00A5/00A6 · PAW3950 · v2.99.00）
-- **实际能力**: 0B:86 实时 SPI 读写（op=1/2/3/4）+ RAM 16 槽模式切换自动重放，通过 RazerConfig 完整解锁 PAW3950 的 8 项底层传感器高级功能（基础 0B:86 解锁包不含硬件帧同步；如需硬件帧同步请使用同仓库 build_v2pro_framesync.py 离线合成，均未做真机实测）。
-- **配套驱动**: RazerConfig v1.0.7+（`DEV_SPI_ALLOW` 完整支持）。
-- **专业术语说明**: 通过离线二进制差分与 Thumb/ARM 机器码注入，在 MCU 的 HID 报告分派路径拦截 `0B:86` 私有子命令（op=1 写入并记入 RAM 槽位、op=2 读取、op=3 清空重放表、op=4 查询槽位数），并在传感器模式切换/初始化后按表自动重放（最多 16 槽）。配套回滚包恢复 100% 雷蛇原厂固件。
-- **大白话解释（断电边界）**: 刷完解锁固件后，鼠标开机默认仍是原厂手感，安全无副作用；你在 RazerConfig 里改好的全部传感器高级设置（最多记住 16 条）会缓存在鼠标内存（RAM）中，切换 DPI、切换回报率或传感器换挡都不会冲掉。但因为没有写入 Flash，**鼠标底部开关彻底关机、没电重启或拔线彻底断电后会恢复原厂默认**，下次打开 RazerConfig 点一下配置档就能一键写回。
-- **English**: Adds a safe `0B:86` live SPI bridge (op=1/2/3/4) plus a 16-slot RAM replay table so your RazerConfig tweaks survive DPI/mode changes. Because settings live in RAM (not Flash), a full power cycle resets the sensor to defaults; re-apply your profile in RazerConfig in one click. Baseline 0B:86 package omits hardware Frame Sync (use build_v2pro_framesync.py in this repo for the offline-verified Frame Sync variant; no physical flash test).
+### 2.1 离线分析候选与 RAM 重放设计（毒蝰 V2 Pro · 00A5/00A6 · PAW3950）
+- **静态分析结果**：源码与离线差分包含 `0B:86` SPI 命令处理、最多 16 槽 RAM 重放表及若干传感器配置候选。该证据只说明候选代码结构，不证明实体设备接受命令、完成重放或支持全部 8 项控制。
+- **配套驱动**：RazerConfig PR 中包含对应协议调用；驱动模拟测试不等于实体鼠标/接收器传输验收。
+- **专业术语说明**：离线源码包含对 `0B:86` 私有子命令（op=1/2/3/4）的处理与模式重放逻辑。设备端分派、调用时序、RAM 保存范围及实际执行效果均未完成真机验证。
+- **断电边界**：源码设计使用 RAM 槽位而非持久化 Flash；实体设备是否写入、何时清空、切换 DPI/回报率后的状态均未实测。不得承诺配置保持、一键恢复或无副作用。
+- **English**: Offline source analysis contains a proposed `0B:86` SPI command path and a 16-slot RAM replay design. Device acceptance, runtime replay, persistence, and all claimed sensor controls remain unverified on physical hardware.
 
 ### 2.2 传感器扫描帧率预设 / PAW3950 Sensor FPS Presets（`07:42` + `06:53` + `06:62`，共 8 档）
-- **全部可选档位**: 在 RazerConfig 中通过 0B:86 可实时切换 PAW3950 全部 8 个帧率预设档位：
-  1. **20,000 FPS**（`0x11, 0x01, 0x01`）：锁定满血超高扫描帧率，彻底取消低速动态降帧，慢速微调与突然甩枪起手最跟手（无线耗电最高）。
-  2. **13,000 FPS 候选**（`0x1A, 0x01, 0x01`）：中高恒定帧率，兼顾跟手度与功耗发热。
-  3. **动态 / Dynamic**（`0x28, 0x03, 0x02`）：随手速自动变频，接近原厂平衡策略。
-  4. **出厂高帧 / Factory high**（`0x14, 0x01, 0x01`）：接近原厂竞技高帧参数。
-  5. **原厂运行时模式表 4 档**：固件高帧（`0x14, 0x02, 0x02`）、固件高 CPI（`0x25, 0x01, 0x01`）、固件模式 2（`0x28, 0x01, 0x01`）、固件低功耗（`0x28, 0x02, 0x01`），完整复刻雷蛇原厂多场景切档参数。
-- **大白话体感**: 平时打 FPS 追求丝滑跟手直接选 **20,000 FPS** 或 **出厂高帧**；无线想省电就切回 **动态** 或 **固件低功耗**。
-- **English**: Unlocks 8 verified PAW3950 frame-rate register triplets (`07:42`, `06:53`, `06:62`), from locked **20,000 FPS** (`0x11, 1, 1`) and **13,000 FPS candidate** (`0x1A, 1, 1`) down to Dynamic and 4 stock runtime mode tables.
+- **候选寄存器档位**：源码包含 8 组 `07:42`、`06:53`、`06:62` 参数组合；名称（如 20,000 FPS / 13,000 FPS）仅为候选档位标签，实际帧率、模式切换和功耗均未测量。
+  1. **20,000 FPS 标签候选**（`0x11, 0x01, 0x01`）：寄存器值映射已记录；实体设备实际扫描帧率 NOT VERIFIED。
+  2. **13,000 FPS 标签候选**（`0x1A, 0x01, 0x01`）：实际扫描帧率及功耗 NOT VERIFIED。
+  3. **Dynamic 标签候选**（`0x28, 0x03, 0x02`）：设备是否按手速变频 NOT VERIFIED。
+  4. **Factory-high 标签候选**（`0x14, 0x01, 0x01`）：实体设备对应模式 NOT VERIFIED。
+  5. **原厂运行时模式表候选**：离线记录了四组参数；与原厂运行时行为是否一致尚未在设备上验证。
+- **使用边界**：在完成真机测试前，不根据档位名称推荐竞技、低功耗或特定手感设置。
+- **English**: The repository records eight candidate register triplets. FPS labels and runtime behavior are not measurements and remain unverified on hardware.
 
 ### 2.3 硬件移动同步 / Motion Sync（`0D:48` bit0，开 / 关）
-- **开了有什么用（ON）**: 传感器每次采样都对齐 USB/无线轮询节拍，慢速跟枪和横向微调的轨迹极其均匀平滑，消除采样与回报错位带来的微抖。
-- **关了有什么用（OFF）**: 传感器按自身自由频率出数，主机来查直接拿最新值，理论极限延迟少约半个轮询周期。
-- **大白话体感**: 1000Hz 原装接收器下开启 Motion Sync 理论平均多约 0.5ms（最坏 1.0ms）；搭配 HyperPolling 8K 接收器跑 8000Hz 时平均仅约 0.06ms（最坏 0.125ms），几乎无感。 追求跟枪稳就开，追求极限低延迟或习惯无同步原生手感就关。
-- **English**: Locks SPI frame sampling to USB SOF / 2.4GHz RF polling intervals (`0D:48` bit0) for smoother tracking at the cost of up to half a polling interval (~0.5ms avg / 1.0ms max at 1000Hz; ~0.06ms avg / 0.125ms max at 8000Hz).
+- **候选位说明（ON）**：源码包含 `0D:48` bit0 的置位路径；是否实现采样同步、轨迹平滑或降低微抖尚未实测。
+- **候选位说明（OFF）**：源码包含清除此位的路径；实际采样时序与延迟变化未测量。
+- **延迟边界**：本仓库没有该设备组合的采样时序或端到端延迟实测数据，不提供毫秒级收益承诺。
+- **English**: `0D:48` bit0 is a candidate configuration bit; synchronization and latency effects have not been measured.
 
 ### 2.4 动态降频抑制 / CPI Downshift Disable（`05:44` bit6，默认 / 关闭）
 - **默认（`0x00`）**: 允许传感器在低速微动时按原厂策略动态下调内部采样/跟踪倍率以省电。
-- **关闭降频（`0x40`）**: 禁止 PAW3950 低速自动降频，极慢速微调准星时手感与高速拉枪保持完全一致，减少“慢拉发肉”的感觉。
-- **English**: Toggles PAW3950 low-speed internal downshifting (`05:44` bit6: `0x00` default vs `0x40` disabled) so slow micro-adjustments feel as crisp as fast flicks.
+- **候选位（`0x40`）**：源码包含 `05:44` bit6 的修改逻辑；低速采样是否停止降频、手感是否改变均未验证。
+- **English**: The `05:44` bit6 candidate is present in source; actual downshift behavior and tracking effects are unverified.
 
 ### 2.5 落地响应 / Landing Response（`0C:4D` + `18:54`，共 4 档）
 - **全部可选档位**:
-  1. **6.25 ms 极短（Raw）**（`0x02 / 0x02`）：鼠标落回垫子瞬间几乎零等待立刻恢复追踪，低敏 FPS 频繁抬鼠拉枪绝不吞前几毫米位移。
-  2. **12.5 ms 适中（Balanced）**（`0x04 / 0x04`）：兼顾极速恢复与轻微防落地抖动，适合多数竞技玩家。
-  3. **450 ms 原厂（Stock）**（`0x90 / 0x90`）：原厂保守防误触窗口，落鼠后需要更长稳态确认，容易在快速拍鼠时感到短暂发滞。
-  4. **固件高 CPI**（`0x10 / 0x10`）：原厂高 CPI 模式对应的中等响应档。
-- **大白话体感**: 打 CS2 / 瓦罗兰特 / Apex 经常需要大范围抬鼠回中（低敏 Arm Aim）的玩家，把落地响应从原厂 450 ms 切到 **6.25 ms** 或 **12.5 ms** 提升非常明显。
-- **English**: Controls how quickly tracking resumes after setting the mouse back down (`0C:4D` + `18:54`): **6.25 ms Raw** (`0x02`), **12.5 ms Balanced** (`0x04`), **450 ms Stock** (`0x90`), or **FW High-CPI** (`0x10`).
+  1. **6.25 ms 标签候选**（`0x02 / 0x02`）：参数标签不代表实测恢复时间。
+  2. **12.5 ms 标签候选**（`0x04 / 0x04`）：实际响应时间未测量。
+  3. **450 ms 标签候选**（`0x90 / 0x90`）：实际行为与原厂模式是否一致未测量。
+  4. **FW High-CPI 标签候选**（`0x10 / 0x10`）：实体设备响应未验证。
+- **使用边界**：上述毫秒值是档位命名/设计参考，不是本项目测得的延迟或落地恢复数据。
+- **English**: The timing labels are not measured latency values; actual lift-off recovery behavior is unverified.
 
 ### 2.6 静止微动死区 / Static Deadzone（`06:6B` bit0..5，共 3 档）
 - **全部可选档位**:
-  1. **全关 Raw**（`0x00`）：彻底关闭静止防抖死区，手指哪怕移动 1 像素级微距也立刻响应，微调最跟手。
-  2. **轻度（原厂）**（`0x20`）：过滤极轻微的手部脉搏或垫面纹路杂讯，保持原厂默认稳度。
-  3. **强防震（Steady）**（`0x3F`）：加大静止过滤阈值，适合桌面有音箱/风扇共振或超高 DPI 下静止漂移的场景。
-- **大白话体感**: 追求极致微调手感选 **全关 Raw**；如果桌面容易晃导致准星自己跳，选 **强防震**。
-- **English**: Adjusts the stationary micro-jitter deadzone (`06:6B` mask `0x3F`): **Off / Raw** (`0x00`), **Clean / Stock** (`0x20`), or **Steady** (`0x3F`).
+  1. **Raw 候选**（`0x00`）：实际死区阈值与微动响应未测量。
+  2. **Stock 标签候选**（`0x20`）：与原厂行为是否一致未验证。
+  3. **Steady 候选**（`0x3F`）：实际过滤强度与漂移抑制效果未测量。
+- **使用边界**：不对微动精度、漂移或环境抗干扰效果作保证。
+- **English**: These are candidate deadzone register values; threshold and tracking effects have not been measured.
 
 ### 2.7 高 DPI 平滑（波纹控制） / High-DPI Smoothing & Ripple Control（`0D:4F` mask `0x83`，共 4 档）
 - **全部可选档位**:
-  1. **全关 Raw**（`0x00`）：零滤波延迟，传感器原始位移直出（400–3200 DPI 玩家首选）。
-  2. **轻度（原厂）**（`0x80`）：原厂轻微高 DPI 平滑。
-  3. **中度（Medium）**（`0x81`）：中等滤波强度，压制高 DPI 光学噪点。
-  4. **重度（Heavy）**（`0x82`）：强滤波平滑，适合极高 DPI（6400+）下消除光标锯齿抖动，但会引入一定多帧平滑滞后。
-- **大白话体感**: 不是简单的一刀切开/关，而是 4 档可调。日常 400/800/1600/3200 DPI 打游戏直接选 **全关 Raw** 最干脆。
-- **English**: 4-step high-DPI ripple/smoothing filter (`0D:4F` mask `0x83`): **Off / Raw** (`0x00`), **Light / Stock** (`0x80`), **Medium** (`0x81`), and **Heavy** (`0x82`).
+  1. **Raw 候选**（`0x00`）：滤波行为与延迟未测量。
+  2. **Light / Stock 标签候选**（`0x80`）：与原厂效果是否一致未验证。
+  3. **Medium 候选**（`0x81`）：实际滤波强度未测量。
+  4. **Heavy 候选**（`0x82`）：实际滤波、延迟和高 DPI 表现未测量。
+- **使用边界**：不提供特定 DPI 下的推荐档位；请勿将档位名理解为已测得的画面或手感效果。
+- **English**: Four candidate smoothing values are recorded; filtering, latency, and DPI-dependent effects are unverified.
 
 ### 2.8 直线修正 / Angle Snapping（`00:56`，开 `0x0D` / 关 `0x00`）
-- **开了有什么用（ON，`0x0D`）**: 传感器把接近水平或垂直的轻微手抖强行拉直，画直线或纯横拉爆头线更稳。
-- **关了有什么用（OFF，`0x00`，FPS 推荐）**: 100% 输出真实手部轨迹，斜向微调和精细跟枪完全不被算法吸附干预。
-- **English**: On-sensor angle snapping (`00:56`: `0x0D` ON vs `0x00` OFF). Keep OFF for raw FPS aim.
+- **候选位（ON）**：源码包含 `00:56` 的候选值 `0x0D`；实际直线修正效果未验证。
+- **候选位（OFF）**：源码包含 `0x00` 候选值；实际输出轨迹是否为未处理原始轨迹未测量。
+- **English**: The `00:56` values are candidate settings; angle-snapping behavior has not been verified on hardware.
 
 ### 2.9 禁用传感器休眠 / Disable Sensor Rest Mode（`00:40` bit7，开 / 关）
-- **开了有什么用（ON）**: 阻止传感器从 Run 态切入 Rest1/Rest2/Rest3 低功耗降频态，架枪静止几秒后瞬间拉枪零唤醒延迟。
-- **关了有什么用（OFF）**: 关闭禁用休眠（原厂默认）：鼠标静止片刻后自动进入低功耗休眠，大幅延长无线续航，轻微移动即可唤醒。
-- **大白话体感**: 打狙架点几秒不动再突然拉枪，开启禁用休眠可彻底消除唤醒那一下的发滞感；代价是无线掉电会明显变快，建议日常办公关闭、打排位时开启。
-- **English**: Sets `00:40` bit7 to prevent entering low-power Rest states, eliminating first-frame wake latency after holding an angle.
+- **候选位（ON）**：源码包含 `00:40` bit7 修改逻辑；是否阻止 Rest 状态、是否改变首帧唤醒延迟未实测。
+- **候选位（OFF）**：实际休眠行为、无线续航与唤醒响应均未测量。
+- **使用边界**：不承诺零唤醒延迟或任何续航变化；相关性能数据目前为 NOT VERIFIED。
+- **English**: The `00:40` bit7 candidate has not been tested for Rest-state behavior, wake latency, or battery impact.
 
-## 3. 使用说明与安全回滚 / Usage & Safe Rollback Guide
+## 3. 离线构建与验证边界 / Offline Build & Verification Boundary
 
-### 中文刷写与回滚步骤
-1. 本仓库遵循零专有文件分发原则，**不在 Releases 分发预打包 EXE**。请先自备对应型号的雷蛇官方原版升级器，在本机运行 `stage10/v2_dispatch/patch_v2_updater.py`（或对应离线构建脚本）合成解锁包与官方回滚包，并核对 `packages-manifest.json` / `SHA256SUMS_PACKAGES.txt` 中的 SHA-256。
-2. **关闭所有鼠标软件并有线直连**：刷写前请先完全退出 **Razer Synapse（雷云）**、**RazerConfig** 以及其他所有鼠标控制软件，避免占用 USB HID 通道；按更新器提示先关闭鼠标电源，再用随附 USB 线将鼠标直连电脑主板后置 USB 口（不要经过不稳定拓展坞）。
-3. **只点右侧「鼠标」更新，严禁点左侧或接收器**：打开双设备更新器后，**只选择并点击右侧的鼠标本体进行更新，绝对不要点击左侧或无线接收器（Dongle）**（本项目补丁仅修改鼠标固件，接收器固件 100% 未动）；刷写过程中切勿拔线或断电。
-4. **刷完直接关闭即可**：进度条走完 **1% → 100%** 并自动重启后，**无论界面显示「更新完成」还是重新退回「需要更新。」，都直接关闭更新器即可继续使用**（基础 0B:86 解锁包保持原厂内部版本号，因此刷完退回「需要更新。」属正常；若使用 build_v2pro_framesync.py 构建满血帧同步版，则会同步更新真实内部版本号。均未做真机实测）。
-5. **验证与使用**：打开配套轻量驱动 **RazerConfig**（https://github.com/qimosakuyu/RazerConfig），修改任意高级传感器项并点击「应用」，看到底部提示「已回读确认」即代表解锁固件已生效（切勿仅凭固件版本号判断是否刷成功）。
-6. **一键回滚官方原厂**：任何时候想恢复原厂固件，关闭所有鼠标软件后运行配套的 `Rollback` / `StockRollback` 官方回滚包，同样只刷鼠标端，进度走到 100% 重启后关闭更新器即可刷回离线校验一致的官方代码段（实机是否允许降级及恢复需自行验证）。
+> **禁止误用 / Do not flash**：本仓库尚无独立真机刷写、读回、断电、无线稳定性或官方恢复证据。生成的 Unlock/Rollback EXE 均为离线研究候选，不是经验证的设备更新器。不要运行候选 EXE，不要据此执行刷写、降级或恢复。
 
-### English Flashing & Rollback Guide
-1. Following our zero-vendor-binary policy, **no pre-built EXE is distributed in Releases**. Obtain the official Razer stock updater independently, run `stage10/v2_dispatch/patch_v2_updater.py` (or the offline build scripts) locally to synthesize the unlock and rollback updaters, and verify SHA-256 checksums against `packages-manifest.json` / `SHA256SUMS_PACKAGES.txt`.
-2. **Close all mouse software & connect wired directly**: Fully exit **Razer Synapse**, **RazerConfig**, and any other mouse utilities before flashing. Power the mouse off if prompted, then plug it directly into a motherboard rear USB port with the stock USB cable (avoid unstable USB hubs).
-3. **Update the right-side Mouse tab ONLY — NEVER touch the left/Dongle side**: On dual-device updaters, **only select and update the mouse on the right; never click Update on the left/dongle side** (patches modify mouse firmware only; dongle firmware is 100% untouched). Never unplug during flashing.
-4. **Close the updater once 100% finishes**: After progress runs **1% → 100%** and the mouse reboots, **close the updater regardless of whether it says "Update Complete" or loops back to "Update Required"** (The baseline 0B:86 unlock build preserves stock internal version bytes, while the full Frame Sync build via build_v2pro_framesync.py updates the reported internal version. Offline verified only, no physical hardware test.)
-5. **Verify & configure**: Open **RazerConfig** (https://github.com/qimosakuyu/RazerConfig), apply an advanced sensor setting, and confirm readback verification succeeds (do not rely on the displayed firmware version alone).
-6. **Stock Rollback**: To write offline-verified stock firmware sections (real-hardware downgrade/rollback unverified) at any time, close all mouse software, run the companion `Rollback` / `StockRollback` updater for the mouse only, and close the updater once 100% completes and the mouse reboots.
+### 中文：仅限离线候选生成
+1. 仅使用自备的官方原版更新器作为只读输入；先核对输入文件名与 SHA-256。
+2. 在隔离目录运行离线分析/构建脚本（例如 `build_v2pro_framesync.py`），将输出写入全新的候选目录。
+3. 对候选文件执行结构检查、清单复算与 SHA-256 回读；记录构建脚本版本、输入摘要、输出摘要和日志。
+4. **停止在离线验证阶段**：不要启动生成的 Unlock、Rollback 或 StockRollback EXE；不要连接设备进行刷写或 USB/HID 操作。
+5. 官方恢复能力、升级器识别、刷写结果、设备功能、持久化、无线性能及 Synapse 共存均标记为 `NOT VERIFIED`。
 
-> **验证说明 / Verification Notice**: 所有构建、反汇编/模拟测试及校验均在离线环境完成；未标注实机验证的版本默认 `physical_confirmation: false`，刷机前请务必保留对应官方回滚包。 / All builds, emulation tests, and checksum audits are performed offline; unless explicitly stated otherwise, `physical_confirmation: false`—always keep the stock rollback package on hand.
+### English: Offline candidate generation only
+1. Use a user-supplied official updater as a read-only input and verify its filename and SHA-256 first.
+2. Run the offline analysis/build script (for example, `build_v2pro_framesync.py`) in an isolated workspace and write outputs to a new candidate directory.
+3. Validate candidate structure and recompute every listed SHA-256; retain the script version, input/output digests, and logs.
+4. **Stop after offline validation.** Do not launch generated Unlock/Rollback/StockRollback executables, connect a device for flashing, or perform USB/HID operations.
+5. Updater recognition, physical flashing, device behavior, persistence, wireless performance, Synapse coexistence, and official recovery remain `NOT VERIFIED`.
+
+> **验证说明 / Verification Notice**：现有构建、反汇编、模拟和校验均为离线证据，不构成真机验收。/ Existing build, disassembly, emulation, and checksum results are offline evidence only and do not constitute physical-device acceptance.
