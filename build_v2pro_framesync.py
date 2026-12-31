@@ -934,6 +934,8 @@ def main() -> None:
         r_rb = build_sfx(official_exe, staged_rb, None, ROLLBACK_GATE_VER)
         publish_output_pair([staged_fs, staged_rb], [fs_out, rb_out],
                              out_dir / f"{fs_out.stem}-build-complete.json")
+    r_fs["path"] = str(fs_out)
+    r_rb["path"] = str(rb_out)
     print("FRAMESYNC:", r_fs)
     print("ROLLBACK :", r_rb)
     print("V2PRO_FRAMESYNC_EXE_VERIFIED_OK")
