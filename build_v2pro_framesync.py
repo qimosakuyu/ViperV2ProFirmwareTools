@@ -900,7 +900,7 @@ def publish_output_pair(staged_paths: list[Path], final_paths: list[Path], marke
         records.append(record)
         expected[path.name] = (len(raw), record["sha256"])
     marker_bytes = (json.dumps({"status": "VERIFIED_COMPLETE", "artifacts": records},
-                               ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+                               ensure_ascii=False, indent=2)).encode("utf-8")
 
     def verify(path: Path) -> None:
         raw = path.read_bytes()
