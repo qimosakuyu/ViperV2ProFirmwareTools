@@ -24,7 +24,7 @@
 
 相关仓库：[毒蝰 V3 Pro（ViperV3ProFirmwareTools）](https://github.com/qimosakuyu/ViperV3ProFirmwareTools) · [炼狱蝰蛇 V4 Pro（DeathAdderV4ProFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV4ProFirmwareTools) · [炼狱蝰蛇 V3 有线（DeathAdderV3WiredFirmwareTools）](https://github.com/qimosakuyu/DeathAdderV3WiredFirmwareTools) · [RazerConfig](https://github.com/qimosakuyu/RazerConfig)
 
-## 鼠标端闭环帧同步与新增解放功能
+## 离线帧同步与传感器功能寄存器候选
 
 > **离线证据边界**：下列内容描述源码中的候选寄存器映射与设计意图，不代表实体设备已接受或功能已生效。帧同步、DPI/回报率切换后的配置状态、断电行为、实际 FPS、延迟、功耗、续航、射频性能和恢复能力均未完成独立真机验收。
 
@@ -40,13 +40,13 @@
 # 1. 运行离线闭环测试
 python test_v2pro_framesync.py
 
-# 2. 离线合成解锁包与回滚包（严格只读官方原版更新器；加 --txpower8 开启满血无线功率）
+# 2. 离线合成解锁包与回滚包（严格只读官方原版更新器；可选生成包含 txpower8 候选寄存器值的离线产物；不代表实体射频输出）
 python build_v2pro_framesync.py --official "path\to\ViperV2Pro_00A600A5_FirmwareUpdater_v2.01.01_r1.exe" --out-dir out --txpower8
 ```
 
 ## 核心解锁功能速览
 
-源码与离线寄存器映射显示该候选与轻量驱动 [RazerConfig]
+源码与离线寄存器映射显示该候选与轻量驱动 [RazerConfig](https://github.com/qimosakuyu/RazerConfig) 存在协议对接设计；不证明驱动可在实体设备上控制上述功能。
 
 - **传感器扫描帧率预设（8 组候选值）**：源码包含原厂/自定义寄存器值；实体设备是否接受、实际扫描帧率和功耗变化均未测量。
 - **移动同步（Motion Sync）候选位**：源码包含开关位读改写逻辑；同步是否实际生效、延迟和轨迹变化均未测量。
