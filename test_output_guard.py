@@ -13,6 +13,12 @@ def main() -> None:
     assert "os.getpid()" not in builder_source, "PID-derived temporary path must be removed"
     assert "create_owned_temp(" in builder_source, "builder must use unique owned temporary files"
     assert "cleanup_owned_temp(" in builder_source, "builder must use ownership-checked cleanup"
+    rollback_source = Path(__file__).parent / "stage10" / "v2_dispatch" / "build_v2_rollback_offline.py"
+    rollback_text = rollback_source.read_text(encoding="utf-8")
+    assert "create_owned_temp(output_exe)" in rollback_text
+    assert "os.link(tmp_out, output_exe)" in rollback_text
+    assert "os.replace(tmp_out, output_exe)" in rollback_text
+    assert "tmp_out.replace(output_exe)" not in rollback_text
 
 
     with tempfile.TemporaryDirectory() as td:
