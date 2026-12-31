@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import io
 import os
 import shutil
@@ -19,7 +20,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
-from output_guard import create_owned_temp, cleanup_owned_temp
+from output_guard import create_owned_temp, cleanup_owned_temp, publish_verified_outputs
 
 from unicorn import UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_THUMB, Uc
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_SP
@@ -889,6 +890,26 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
     }
 
 
+
+def publish_output_pair(staged_paths: list[Path], final_paths: list[Path], marker_path: Path) -> None:
+    records = []
+    expected = {}
+    for path in staged_paths:
+        raw = path.read_bytes()
+        record = {"name": path.name, "size_bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        records.append(record)
+        expected[path.name] = (len(raw), record["sha256"])
+    marker_bytes = (json.dumps({"status": "VERIFIED_COMPLETE", "artifacts": records},
+                               ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+
+    def verify(path: Path) -> None:
+        raw = path.read_bytes()
+        size, digest = expected[path.name]
+        if len(raw) != size or hashlib.sha256(raw).hexdigest() != digest:
+            raise RuntimeError("Output-set readback mismatch: " + str(path))
+
+    publish_verified_outputs(staged_paths, final_paths, marker_path, marker_bytes, verify)
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build Viper V2 Pro full hardware Frame Sync firmware EXE")
     ap.add_argument("--official", required=True, help="Path to stock Viper V2 Pro v2.01.01_r1 updater EXE")
@@ -903,10 +924,18 @@ def main() -> None:
     print("BUILD META:", meta)
 
     tag = "_MaxRF8dBm" if args.txpower8 else ""
+    out_dir.mkdir(parents=True, exist_ok=True)
     fs_out = out_dir / f"ViperV2Pro_00A600A5_FrameSync{tag}_v{UPGRADE_GATE_VER}.exe"
     rb_out = out_dir / f"ViperV2Pro_00A600A5_Rollback_v{STOCK_VER}.exe"
-    print("FRAMESYNC:", build_sfx(official_exe, fs_out, patched_dev2, UPGRADE_GATE_VER))
-    print("ROLLBACK :", build_sfx(official_exe, rb_out, None, ROLLBACK_GATE_VER))
+    with tempfile.TemporaryDirectory(prefix=".r3-v2pro-", dir=out_dir) as stage_dir:
+        stage = Path(stage_dir)
+        staged_fs, staged_rb = stage / fs_out.name, stage / rb_out.name
+        r_fs = build_sfx(official_exe, staged_fs, patched_dev2, UPGRADE_GATE_VER)
+        r_rb = build_sfx(official_exe, staged_rb, None, ROLLBACK_GATE_VER)
+        publish_output_pair([staged_fs, staged_rb], [fs_out, rb_out],
+                             out_dir / f"{fs_out.stem}-build-complete.json")
+    print("FRAMESYNC:", r_fs)
+    print("ROLLBACK :", r_rb)
     print("V2PRO_FRAMESYNC_EXE_VERIFIED_OK")
 
 
