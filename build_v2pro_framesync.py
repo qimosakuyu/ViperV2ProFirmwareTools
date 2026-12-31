@@ -19,6 +19,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+from output_guard import create_owned_temp, cleanup_owned_temp
 
 from unicorn import UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_THUMB, Uc
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_SP
@@ -858,9 +859,9 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
     struct.pack_into("<I", final_exe, csum_off, _calc_pe_checksum(final_exe))
 
     output_exe.parent.mkdir(parents=True, exist_ok=True)
-    tmp_out = output_exe.with_name(f".{output_exe.name}.{os.getpid()}.tmp")
+    tmp_out, tmp_stream, tmp_identity = create_owned_temp(output_exe)
     try:
-        with open(tmp_out, "xb") as f:
+        with tmp_stream as f:
             f.write(final_exe)
             f.flush()
             os.fsync(f.fileno())
@@ -879,8 +880,7 @@ def build_sfx(official_exe: Path, output_exe: Path, dev2_target: bytes | None, g
         os.link(tmp_out, output_exe)
         tmp_out.unlink()
     finally:
-        if tmp_out.exists():
-            tmp_out.unlink()
+        cleanup_owned_temp(tmp_out, tmp_identity)
     return {
         "path": str(output_exe), "size": len(rb),
         "sha256": hashlib.sha256(rb).hexdigest(),

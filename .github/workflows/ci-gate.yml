@@ -173,3 +173,7 @@ jobs:
           print(f'PASS SHA256SUMS.txt: {checked}/{checked} verified (0 missing, 0 mismatch)')
           PY
           python -B v2/test_engine.py
+
+      - name: Run ownership-safe temporary-file regression
+        shell: bash
+        run: python -B test_output_guard.py
